@@ -309,12 +309,17 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
 .pt-4{padding-top:4px}
 .mb-n4{margin-bottom:-4px}
 .mt-4{margin-top:4px}.mt-8{margin-top:8px}.mt-10{margin-top:10px}
+/* Retour vers l’appli On s’y met : un lien qui a la forme d’une ligne de menu ou d’une pilule */
+a.menu-row,a.pill{text-decoration:none}
+a.menu-row{color:var(--ink)}
+a.pill{color:var(--accent)}
 </style>
 </head>
 <body>
 <div class="phone" id="app">
 
 <div class="head">
+<button class="icon-btn" id="b-back" aria-label="Écran précédent" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#574B5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
 <div class="progress" role="progressbar" aria-label="Progression"><div id="progress"></div></div>
 <span class="count" id="count">Avant de commencer</span>
 <button class="icon-btn" aria-label="Menu" aria-haspopup="dialog" data-open="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#574B5C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -328,6 +333,7 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
 <p class="body">Ce qu'on entend sur la pauvreté, le travail et les aides, vérifié en chiffres.</p>
 <p class="body muted">Des questions, des chiffres et des témoignages. Environ 20 minutes pour le jeu complet.</p>
 <p class="small">Prototype&nbsp;: une partie des écrans seulement.</p>
+<a class="pill retour-appli" href="https://feedlibre.github.io/on-s-y-met/#Jeux" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Retour à l’appli On s’y met</a>
 </div>
 </div>
 <div class="more" aria-hidden="true" hidden></div>
@@ -618,6 +624,7 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
 <div class="part">
 <p class="label">À partager</p>
 <div class="share-card" id="b-card" role="img"><span class="eyebrow">Travail, mérite et solidarité</span><p class="big" id="b-learn"></p><small>Le jeu et ses sources&nbsp;: [adresse à venir]</small></div>
+<a class="pill retour-appli" href="https://feedlibre.github.io/on-s-y-met/#Jeux" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Retour à l’appli On s’y met</a>
 <button class="pill" id="b-share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg><span id="b-share-l">Partager</span></button>
 </div>
 <p class="hint">[À confirmer avec le développement&nbsp;: tes réponses restent sur ton téléphone, rien n'est envoyé.]</p>
@@ -715,6 +722,7 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
 <div class="stack">
 <button class="menu-row" data-menu="about"><span class="stack grow"><b>À propos du jeu</b><span>Qui l’a fait, la méthode, le choix des chiffres</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8F9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 <button class="menu-row" data-menu="allsrc"><span class="stack grow"><b>Toutes les sources</b><span>Les références de chaque écran</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8F9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<a class="menu-row retour-appli" href="https://feedlibre.github.io/on-s-y-met/#Jeux" hidden><span class="stack grow"><b>Retour à l’appli On s’y met</b><span>L’écran des jeux</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8F9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
 <button class="menu-row" data-menu="restart"><span class="stack grow"><b>Recommencer depuis le début</b><span>Tes réponses seront effacées</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9A8F9E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 </div>
@@ -773,15 +781,17 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
     { id: 's-prio', count: 'Fin du jeu', p: 98, base: ['Choisis une réponse', true] },
     { id: 's-bilan', count: 'Ton bilan', p: 100, base: ['Recommencer', false] }
   ];
-  var step = 0;
+  var step = 0, vus = {};
 
   function show(i) {
+    if (i !== step && flow[step]) vus[flow[step].id] = st.base;
     step = i;
     var f = flow[i];
     flow.forEach(function (x) { $(x.id).hidden = x.id !== f.id; });
     $('count').textContent = f.count; $('progress').style.width = f.p + '%';
     var z = $(f.id); z.querySelector('.scroll').scrollTop = 0;
-    st.base = { text: f.base[0], disabled: f.base[1] };
+    st.base = vus[f.id] || { text: f.base[0], disabled: f.base[1] };
+    $('b-back').hidden = i === 0;
     if (onShow[f.id]) onShow[f.id]();
     requestAnimationFrame(function () { updateMore(z); });
   }
@@ -1641,6 +1651,9 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
       if (k === 'restart') openSheet('sheet-restart');
     };
   });
+  // Retour d'un écran, et retour vers l'appli quand on en vient (?depuis=appli)
+  $('b-back').onclick = function () { if (step > 0) show(step - 1); };
+  if (/[?&]depuis=appli(&|$)/.test(location.search)) document.querySelectorAll('.retour-appli').forEach(function (a) { a.hidden = false; });
   $('do-restart').onclick = function () { location.reload(); };
   document.querySelectorAll('[data-close]').forEach(function (b) { b.onclick = closeSheets; });
   document.querySelectorAll('.overlay').forEach(function (o) {
