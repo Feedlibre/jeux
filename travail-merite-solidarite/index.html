@@ -42,6 +42,12 @@
   --cat-3:#7D7282;       /* à la retraite */
   --cat-4:#B3A4B1;       /* autre situation */
   --cat-soft:#D4A6C0;    /* part secondaire d'une barre empilée */
+  /* Or : les plus riches, comme dans le carrousel (chapitre 3) */
+  --gold:#A86B0C;        /* barres et repères (4,4:1 sur blanc, réservé aux formes) */
+  --gold-ink:#8C5806;    /* texte en or (5,8:1 sur le fond) */
+  --gold-pale:#E3CB97;   /* part secondaire d'une barre en or */
+  --gold-soft:#F3E4C4;   /* bandeau de chute, comme dans le carrousel */
+  --gold-deep:#6B4407;   /* texte sur le bandeau beige (6,8:1) */
 
   /* Typographie : une police, trois tailles (plus l'écran d'accueil) */
   --font:'Barlow Semi Condensed',system-ui,sans-serif;
@@ -178,6 +184,17 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
 .seg{height:100%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:var(--fs-s);font-weight:600;white-space:nowrap;overflow:hidden}
 .seg.anim{transition:width .7s cubic-bezier(.2,.8,.2,1)}
 .sw{width:14px;height:14px;border-radius:4px;flex-shrink:0;display:inline-block}
+/* Graphique encadré : le cadre regroupe le titre et les barres */
+.chart{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px;border:1px solid var(--line);border-radius:var(--r-card);background:var(--surface)}
+.chart-title{font-size:var(--fs-m);font-weight:600;line-height:1.3;padding-bottom:8px;margin-bottom:2px;border-bottom:1px solid var(--mist)}
+.chart .label{font-weight:500}
+.chart .bar{background:var(--mist)}
+.seg.hatch{background:repeating-linear-gradient(135deg,var(--cat-soft) 0 4px,var(--surface) 4px 8px)}
+.hatch-or{background:repeating-linear-gradient(135deg,var(--gold-pale) 0 4px,var(--surface) 4px 8px)}
+/* Rangée de dix cases (3.1) */
+.pips{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.pips i{height:28px;border-radius:4px;background:var(--cat-4)}
+.pips i.on{background:var(--gold)}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
 .legend span{display:flex;align-items:center;gap:6px;font-size:var(--fs-s);color:var(--ink-2)}
 /* Règle de réponse : la réalité au-dessus, le joueur en dessous */
@@ -210,8 +227,22 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
 .icon-cap{display:flex;flex-direction:column;align-items:center;gap:6px}
 
 /* 7. Blocs de contenu ------------------------------------------------------ */
+.q-recall{font-size:var(--fs-m);line-height:1.35;color:var(--ink-2)}  /* rappel de la question en haut d'une réponse */
+.said{display:flex;flex-direction:column;gap:6px}  /* phrase entendue : bulle, auteur, réponse */
+.said-row{display:flex;align-items:flex-end;gap:12px}
+.bubble{position:relative;max-width:85%;margin:0 0 0 10px;padding:10px 14px;border-radius:18px 18px 18px 0;background:var(--mist);font-size:var(--fs-m);font-style:italic;line-height:1.4}
+.bubble::before{content:'';position:absolute;left:-11px;bottom:0;width:12px;height:16px;background:var(--mist);clip-path:polygon(100% 0,100% 100%,0 100%)}  /* pointe de la bulle */
+.said-meta{padding-left:12px;margin-top:-2px;font-size:var(--fs-s);line-height:1.35;color:var(--ink-3)}
+.who-btn{position:relative;padding:0;border:none;background:none;font:inherit;color:inherit;cursor:pointer}
+.who-btn::after{content:'';position:absolute;inset:-14px -10px}  /* zone tactile de 44 px sans prendre de place */
+.said .body{margin-top:2px}
+.prose{font-size:var(--fs-m);line-height:1.5}
+.prune{color:var(--accent)}                                  /* paragraphe rédigé d'une réponse */
+.chute{padding:12px 14px;border-radius:var(--r-card);background:var(--accent-soft);color:var(--accent);font-size:var(--fs-m);font-weight:600;line-height:1.35} /* phrase de chute, comme le bandeau du carrousel */
 /* Verdict d'une question à bonne réponse */
 .verdict{display:flex;align-items:center;gap:12px;background:var(--tint);border-radius:var(--r-card);padding:12px 14px}
+.verdict-card{display:flex;flex-direction:column;gap:10px;background:var(--tint);border-radius:var(--r-card);padding:12px 14px} /* question rappelée puis verdict */
+.verdict-card .verdict{background:none;border-radius:0;padding:10px 0 0;border-top:1px solid var(--line)}
 .verdict .ico{width:32px;height:32px;flex-shrink:0;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--ink-2)}
 .verdict .ico.ok{background:var(--accent)}
 .verdict-label{font-size:var(--fs-m);font-weight:600;line-height:1.3}
@@ -246,8 +277,8 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
 
 /* Fin du jeu : conclusion, comparaison début et fin, résultats, carte à partager */
 .takeaways{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:t}
-.takeaways li{display:flex;gap:12px;align-items:flex-start;font-size:var(--fs-m);line-height:1.4;counter-increment:t}
-.takeaways li::before{content:counter(t);flex-shrink:0;width:28px;height:28px;margin-top:-3px;border-radius:14px;background:var(--accent);color:#fff;font-size:var(--fs-s);font-weight:600;display:flex;align-items:center;justify-content:center}
+.takeaways li{position:relative;min-height:28px;padding-left:40px;font-size:var(--fs-m);line-height:1.4;counter-increment:t} /* bloc : le texte coule normalement, chiffres en couleur compris */
+.takeaways li::before{content:counter(t);position:absolute;left:0;top:0;width:28px;height:28px;margin-top:-2px;border-radius:14px;background:var(--accent);color:#fff;font-size:var(--fs-s);font-weight:600;display:flex;align-items:center;justify-content:center}
 .part{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .duo-cell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px}
@@ -316,6 +347,14 @@ input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 4px rgba(132,
 a.menu-row,a.pill{text-decoration:none}
 a.menu-row{color:var(--ink)}
 a.pill{color:var(--accent)}
+
+/* 9. Écrans sur les plus riches (chapitre 3) : l'or du carrousel ------------- */
+.or .accent{color:var(--gold-ink)}
+.or .prune{color:var(--accent)}
+.or .chute{background:var(--gold-soft);color:var(--gold-deep)}
+.or .ruler-dot.real{background:var(--gold)}
+.or .ruler-gap{background:var(--gold-pale)}
+.or .ruler-tag.real.mpill{background:var(--gold-ink)}
 </style>
 </head>
 <body>
@@ -335,7 +374,6 @@ a.pill{color:var(--accent)}
 <p class="display">Travail, mérite et solidarité</p>
 <p class="body">Ce qu'on entend sur la pauvreté, le travail et les aides, vérifié en chiffres.</p>
 <p class="body muted">Des questions, des chiffres et des témoignages. Environ 20 minutes pour le jeu complet.</p>
-<p class="small">Prototype&nbsp;: une partie des écrans seulement.</p>
 <a class="pill retour-appli" href="https://feedlibre.github.io/on-s-y-met/#Jeux" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Retour à l’appli On s’y met</a>
 </div>
 </div>
@@ -383,7 +421,7 @@ a.pill{color:var(--accent)}
 <div class="scroll">
 <div class="spread tight">
 <div class="stack gap-10">
-<span class="eyebrow">Chapitre 1 · Le travail</span>
+<span class="eyebrow">Chapitre 1 · Le travail suffit-il&nbsp;?</span>
 <h1>Sur 100 adultes pauvres, combien travaillent, sont au chômage ou à la retraite&nbsp;?</h1>
 <button class="pill" data-open="def"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6" fill="#84305F"/></svg>Qu'est-ce qu'être pauvre&nbsp;?</button>
 </div>
@@ -403,6 +441,7 @@ a.pill{color:var(--accent)}
 <!-- 1.1 · Réponse -->
 <div class="zone" id="s-a" hidden>
 <div class="scroll">
+<p class="q-recall">Sur 100 adultes pauvres, combien travaillent, sont au chômage ou à la retraite&nbsp;?</p>
 <div class="stack gap-6">
 <span class="label">Ta répartition</span>
 <div class="bar" id="bar-me" role="img"></div>
@@ -415,18 +454,12 @@ a.pill{color:var(--accent)}
 <p class="body" id="gap"></p>
 </div>
 <p class="title pt-4"><span class="accent">Près d'un tiers</span> des adultes pauvres ont un emploi et un&nbsp;quart sont à la retraite.</p>
-<div class="quote">
-<p class="body quote-text">«&nbsp;Ils n'ont qu'à chercher du travail.&nbsp;»</p>
+<p class="prose">En 2024, la pauvreté atteint son plus haut niveau depuis 1996. 5,6&nbsp;millions de personnes sont pauvres, dont 1,7&nbsp;million d'enfants. Parmi les adultes, 1,3&nbsp;million ont pourtant un emploi.</p>
+<div class="said">
+<div class="said-row"><blockquote class="bubble">«&nbsp;Ils n'ont qu'à chercher du travail.&nbsp;»</blockquote></div>
 <p class="body">Encore faudrait-il être au chômage&nbsp;: c'est le cas d'<strong class="accent">1 adulte pauvre sur 10</strong> seulement.</p>
 </div>
-<div class="stack gap-10 pt-4">
-<p class="label">En 2024, la pauvreté atteint son plus haut niveau depuis 1996</p>
-<div class="tiles">
-<div class="tile"><b>5,6</b><span>millions de personnes pauvres</span></div>
-<div class="tile"><b>1,7</b><span>million d'enfants parmi elles</span></div>
-<div class="tile"><b class="accent">1,3</b><span>million d'adultes en emploi</span></div>
-</div>
-</div>
+<p class="chute">Le chômage n'explique qu'une petite part de la pauvreté.</p>
 <div class="src-row"><button class="pill" data-open="src"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>Sources</button></div>
 </div>
 <div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
@@ -454,25 +487,22 @@ a.pill{color:var(--accent)}
 <!-- 1.2 · Réponse -->
 <div class="zone" id="s-ca" hidden>
 <div class="scroll">
-<div class="verdict"><span class="ico" id="v-ico" aria-hidden="true"></span><div class="stack gap-2"><p class="verdict-label" id="v-label"></p><p class="verdict-detail" id="v-detail"></p></div></div>
+<div class="verdict-card"><p class="q-recall">Pour 1 emploi vacant, combien y a-t-il de chômeurs&nbsp;?</p><div class="verdict"><span class="ico" id="v-ico" aria-hidden="true"></span><div class="stack gap-2"><p class="verdict-label" id="v-label"></p><p class="verdict-detail" id="v-detail"></p></div></div></div>
 <div class="pict" role="img" aria-label="1 emploi vacant pour 5,4 chômeurs">
 <div class="pict-row"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3 12h18"/></svg><span class="equals">=</span><div class="people" id="people"></div></div>
 <p class="label">1 emploi vacant pour 5,4 chômeurs</p>
 </div>
-<p class="title"><span class="accent">Plus de 5 chômeurs</span> pour un emploi vacant.</p>
-<p class="body">Si tous les emplois vacants étaient pourvus par des chômeurs, il en resterait plus de 2&nbsp;millions.</p>
-<p class="body muted">Les postes et les candidats ne correspondent pas toujours, par métier ou par région. Mais même un ajustement parfait ne suffirait pas.</p>
-<div class="quote">
-<p class="body quote-text">«&nbsp;Du travail, il y en a.&nbsp;»</p>
+<p class="title">Il y a <span class="accent">plus de 5 chômeurs</span> pour un emploi vacant.</p>
+<div class="chart"><p class="chart-title">Au 3<sup>e</sup> trimestre 2026</p>
+<div class="row-between"><span class="label">Emplois vacants</span><span class="label">480&nbsp;000</span></div><div class="bar" style="height:28px"><div class="seg" style="width:18.5%;background:var(--cat-3)"></div></div>
+<div class="row-between"><span class="label accent">Chômeurs</span><span class="label accent">2,6&nbsp;millions</span></div><div class="bar" style="height:28px"><div class="seg hatch" style="width:18.5%"></div><div class="seg" style="width:81.5%;background:var(--accent);color:#fff">2,1&nbsp;millions</div></div>
+<div class="legend"><span><span class="sw seg hatch"></span>S'ils prenaient tous les postes vacants</span><span><span class="sw" style="background:var(--accent)"></span>Resteraient sans emploi</span></div></div>
+<p class="prose">Les postes et les candidats ne correspondent pas toujours, par métier ou par région. Mais même un ajustement parfait ne suffirait pas. Et ce compte est prudent&nbsp;: avec tous les inscrits à France Travail, on atteint jusqu'à 12 demandeurs d'emploi par emploi vacant.</p>
+<div class="said">
+<div class="said-row"><blockquote class="bubble">«&nbsp;Hôtels, cafés, restaurants, je traverse la rue, je vous en trouve&nbsp;!&nbsp;»</blockquote></div><div class="said-meta"><button type="button" class="who-btn" aria-expanded="false">Qui a dit ça&nbsp;?</button><span class="who" hidden>Emmanuel Macron, à un jeune horticulteur au chômage qui cherchait du travail, lors des Journées du patrimoine à l’Élysée, le 15 septembre 2018.</span></div>
 <p class="body">C'est vrai, des postes cherchent preneur. Mais <strong class="accent">pas assez pour tout le monde</strong>.</p>
 </div>
-<div class="stack gap-10 pt-4">
-<p class="label">Au 3<sup>e</sup> trimestre 2026</p>
-<div class="tiles two">
-<div class="tile"><b class="accent">480&nbsp;000</b><span>emplois vacants dans les entreprises privées</span></div>
-<div class="tile"><b>2,6&nbsp;millions</b><span>de chômeurs</span></div>
-</div>
-</div>
+<p class="chute">Il n'y a pas assez d'emplois pour tous.</p>
 <div class="src-row"><button class="pill" data-open="src"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>Sources</button></div>
 </div>
 <div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
@@ -530,19 +560,12 @@ a.pill{color:var(--accent)}
 <div class="zone" id="s-va" hidden>
 <div class="scroll">
 <div class="stack gap-8">
-<p class="label">«&nbsp;Trop redistribuer freine la croissance.&nbsp;»</p>
+<div class="said"><div class="said-row"><blockquote class="bubble">«&nbsp;Trop redistribuer freine la croissance.&nbsp;»</blockquote></div></div>
 <div class="scale" role="img" id="marks"></div>
 </div>
 <p class="title">Le FMI et l'OCDE <span class="accent">ne confirment pas</span> cette idée.</p>
-<div class="stack gap-10">
-<div class="card"><span>FMI, 2014</span><p class="body">Dans les données de nombreux pays, la redistribution habituelle ne freine pas la croissance. Seules des redistributions très fortes pourraient avoir un effet négatif.</p></div>
-<div class="card"><span>OCDE, 2014</span><p class="body">Ce sont plutôt les inégalités qui pèsent sur la croissance, en particulier l'écart entre les 40&nbsp;% les plus modestes et le reste de la population.</p></div>
-</div>
-<div class="quote">
-<p class="body strong">Et quand on redistribue beaucoup, comme en France&nbsp;?</p>
-<p class="body">Le FMI voit un léger frein direct, compensé par la baisse des inégalités. Au total, <strong class="accent">pas d'effet net</strong> sur la croissance.</p>
-</div>
-<p class="note">Leurs travaux comparent des dizaines de pays. Ils montrent des liens, et le sens de cause à effet reste discuté entre économistes.</p>
+<p class="prose">En 2014, le FMI a étudié les données de nombreux pays. La redistribution habituelle ne freine pas la croissance. Seules des redistributions très fortes pourraient avoir un effet négatif. Dans les pays qui redistribuent beaucoup, comme la France, il voit un léger frein direct, compensé par la baisse des inégalités. Au total, <strong class="accent">pas d'effet net</strong>. Pour l'OCDE, ce sont plutôt les inégalités qui pèsent sur la croissance. Ces travaux montrent des liens. Le sens de cause à effet reste discuté entre économistes.</p>
+<p class="chute">Réduire les inégalités n'empêche pas de créer des richesses.</p>
 <div class="src-row"><button class="pill" data-open="src"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>Sources</button></div>
 </div>
 <div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
@@ -567,21 +590,19 @@ a.pill{color:var(--accent)}
 <div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
-<!-- Conclusion (gabarit) -->
+<!-- Conclusion -->
 <div class="zone" id="s-concl" hidden>
 <div class="scroll">
 <div class="stack gap-6"><span class="eyebrow">Conclusion</span><h1>Ce que montrent les chiffres</h1></div>
 <ol class="takeaways">
-<li>Près de 3 adultes pauvres sur 10 ont un emploi. 1 sur 10 seulement est au chômage.</li>
-<li>Les aides réduisent la pauvreté d'un tiers.</li>
+<li>Le travail ne suffit pas toujours&nbsp;: près d'un tiers des adultes pauvres ont un emploi.</li>
+<li>Les aides font reculer la pauvreté de près d'un tiers. Le RSA reste loin d'un salaire.</li>
 <li>L'argent public ne va pas qu'aux plus modestes. Les entreprises reçoivent autant d'aides ciblées.</li>
-<li>Les plus grandes fortunes sont souvent héritées.</li>
+<li>Tout en haut, la fortune doit beaucoup à l'héritage. Et on y paie moins d'impôts, en proportion.</li>
 </ol>
-<div class="quote">
-<p class="body">Personne ne sait de quoi sa vie sera faite. Une maladie, une perte d'emploi, un accident ou la vieillesse peuvent tout changer.</p>
-<p class="body">La solidarité protège collectivement contre ces risques, pour soi comme pour les autres. Elle repose sur des choix&nbsp;: qui contribue, à quelle hauteur, qui doit être protégé&nbsp;?</p>
-</div>
-<p class="note">[Mot de la fin à retravailler.]</p>
+<p class="prose">Au début, une phrase&nbsp;: la société ne devrait être solidaire qu'avec les personnes les plus méritantes. Les chiffres montrent que le mérite explique mal qui est pauvre et qui est riche.</p>
+<p class="prose">Personne ne sait de quoi sa vie sera faite. Une maladie, une perte d'emploi, une séparation ou un accident peuvent tout changer.</p>
+<p class="chute">La solidarité répond à ce risque, pour soi comme pour les autres.</p>
 </div>
 <div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
@@ -609,12 +630,12 @@ a.pill{color:var(--accent)}
 <div class="duo"><div class="duo-cell"><span>Au début</span><b id="b-start"></b></div><div class="duo-cell now"><span>À la fin</span><b id="b-end"></b></div></div>
 <p class="body" id="b-move"></p>
 <p class="body" id="b-dep" hidden></p>
+<p class="body" id="b-help" hidden></p>
 </div>
 <div class="part">
 <p class="label">Tes estimations</p>
 <div class="res" id="b-res"></div>
 <p class="note" id="b-conf" hidden></p>
-<p class="hint">Dans le jeu complet, une ligne par question, regroupées par chapitre.</p>
 </div>
 <div class="part">
 <p class="label">Les phrases entendues</p>
@@ -630,7 +651,7 @@ a.pill{color:var(--accent)}
 <a class="pill retour-appli" href="https://feedlibre.github.io/on-s-y-met/#Jeux" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Retour à l’appli On s’y met</a>
 <button class="pill" id="b-share"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg><span id="b-share-l">Partager</span></button>
 </div>
-<p class="hint">[À confirmer avec le développement&nbsp;: tes réponses restent sur ton téléphone, rien n'est envoyé.]</p>
+<p class="hint">Tes réponses ne sont ni enregistrées ni envoyées. Elles disparaissent quand tu fermes la page.</p>
 </div>
 <div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
@@ -690,8 +711,9 @@ a.pill{color:var(--accent)}
 <div class="stack gap-10" id="src-ca" data-src>
 <p class="note">Emplois vacants et chômeurs.</p>
 <div class="stack">
-<div class="src-item"><b>480&nbsp;000 emplois vacants</b><span>Dares, 3<sup>e</sup> trimestre 2026, données provisoires publiées le 19 novembre 2026. Entreprises privées de 10 salariés ou plus&nbsp;: les plus petites ne sont pas comptées, le nombre réel de postes vacants est donc un peu plus élevé.</span></div>
+<div class="src-item"><b>480&nbsp;000 emplois vacants</b><span>Dares, 3<sup>e</sup> trimestre 2026, données provisoires publiées le 19 novembre 2026, définitives attendues mi-décembre. Entreprises privées de 10 salariés ou plus&nbsp;: les plus petites ne sont pas comptées, le nombre réel de postes vacants est donc un peu plus élevé.</span></div>
 <div class="src-item"><b>2,6 millions de chômeurs</b><span>Insee, enquête Emploi, 3<sup>e</sup> trimestre 2026, chômage au sens du Bureau international du travail.</span></div>
+<div class="src-item"><b>Jusqu'à 12 inscrits par emploi vacant</b><span>France Travail et Dares, 3<sup>e</sup> trimestre 2026, toutes catégories d'inscrits.</span></div>
 <div class="src-item"><b>5,4 chômeurs pour 1 emploi vacant</b><span>Calcul&nbsp;: 2,6 millions divisés par 480&nbsp;300.</span></div>
 <div class="src-item"><b>Emploi vacant et offre non pourvue</b><span>Unédic, octobre 2026&nbsp;: un emploi vacant est un poste en cours de recrutement, pas un recrutement abandonné faute de candidat.</span></div>
 </div>
@@ -960,7 +982,8 @@ a.pill{color:var(--accent)}
     });
     return function renderAnswer() {
       var v = e.v, real = cfg.real, near = Math.abs(v - real) <= cfg.tol * (cfg.max - cfg.min);
-      $(pre + '-vlabel').textContent = near ? 'Bien vu' : 'Pas tout à fait' + NB + ': c’est ' + (v > real ? 'moins' : 'plus');
+      var far = Math.abs(v - real) > 0.15 * (cfg.max - cfg.min);
+      $(pre + '-vlabel').textContent = near ? 'Bien vu' : (far ? 'Raté' + NB + ': c’est beaucoup ' : 'Presque' + NB + ': c’est un peu ') + (v > real ? 'moins' : 'plus');
       $(pre + '-vdetail').textContent = 'Tu as répondu' + NB + ': ' + cfg.fmt(v) + '.';
       $(pre + '-ico').classList.toggle('ok', near);
       $(pre + '-ico').innerHTML = near ? ICON_OK : ICON_KO;
@@ -1094,7 +1117,7 @@ a.pill{color:var(--accent)}
     // 4. Le mur des phrases entendues
     $('b-wall').innerHTML =
       row('<i>«' + NB + 'Ils n’ont qu’à chercher du travail.' + NB + '»</i>', '1 adulte pauvre sur 10 est au chômage.', 'Contredite', false) +
-      row('<i>«' + NB + 'Du travail, il y en a.' + NB + '»</i>', 'Des postes cherchent preneur, mais pas assez pour tout le monde.', 'Nuancée', false) +
+      row('<i>«' + NB + 'Hôtels, cafés, restaurants, je traverse la rue, je vous en trouve' + NB + '!' + NB + '»</i>', 'Des postes cherchent preneur, mais pas assez pour tout le monde.', 'Nuancée', false) +
       row('<i>«' + NB + 'Trop redistribuer freine la croissance.' + NB + '»</i>', 'Le FMI et l’OCDE ne la confirment pas.', 'Nuancée', false);
 
     // 5. La priorité
@@ -1127,6 +1150,12 @@ a.pill{color:var(--accent)}
   // Minuscule en tête, sauf pour un sigle (« La TVA » devient « la TVA »)
   var lc = function (t) { return /^.[A-ZÀ-Ý]/.test(t) || /^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); };
 
+  // Briques des écrans de réponse (règle 25)
+  var CHART = function (title, inner) { return '<div class="chart"><p class="chart-title">' + title + '</p>' + inner + '</div>'; };
+  var BAR = function (label, val, w, color, cls) { cls = cls ? ' ' + cls : ''; return '<div class="row-between"><span class="label' + cls + '">' + label + '</span><span class="label' + cls + '">' + val + '</span></div><div class="bar" style="height:28px"><div class="seg" style="width:' + w + '%;background:' + color + '"></div></div>'; };
+  var PROSE = function (t) { return '<p class="prose">' + t + '</p>'; };
+  var CHUTE = function (t) { return '<p class="chute">' + t + '</p>'; };
+
   var SCREENS = [
     // ---------------- Chapitre 1 ----------------
     { id: '1.3', type: 'choice', ch: 1,
@@ -1134,30 +1163,33 @@ a.pill{color:var(--accent)}
       choices: [['efforts', 'Des efforts des chômeurs'], ['eco', 'Des décisions économiques'], ['deux', 'Des deux']],
       right: 'deux', wrong: 'Pas tout à fait&nbsp;: les deux jouent',
       answer: '<p class="title">Les deux jouent. Mais pour freiner les prix, <span class="accent">les banques centrales acceptent que le chômage monte</span>.</p>' +
-        '<ol class="takeaways"><li>Les prix montent. La banque centrale relève ses taux.</li><li>Emprunter coûte plus cher. Les entreprises embauchent moins.</li><li>Le chômage monte. Les salariés demandent moins d’augmentations. Les prix ralentissent.</li></ol>' +
-        '<div class="card"><span>Jerome Powell, président de la banque centrale américaine, 2022</span><p class="body quote-text">«&nbsp;Ce sont les coûts malheureux de la baisse de l’inflation.&nbsp;»</p></div>' +
-        '<p class="note">En zone euro, la Banque centrale européenne fixe les taux selon le même raisonnement.</p>' +
-        '<p class="label">Une partie du chômage sert à tenir les prix pour tout le monde.</p>',
-      src: [['Le mécanisme', 'Banque centrale européenne · Banque de France.'], ['La citation', 'Jerome Powell, conférence de presse de la Réserve fédérale, 2022, traduction.']],
+        CHART('Quand les prix montent trop vite', '<ol class="takeaways"><li>La banque centrale relève ses taux.</li><li>Emprunter coûte plus cher. Les entreprises embauchent moins.</li><li>Le chômage monte. Les salariés demandent moins d’augmentations. Les prix ralentissent.</li></ol>') +
+        PROSE('Jerome Powell, président de la banque centrale américaine, l’a reconnu en 2022&nbsp;: la hausse du chômage fait partie des «&nbsp;coûts malheureux de la baisse de l’inflation&nbsp;». En zone euro, la Banque centrale européenne suit le même raisonnement. Les règles de l’assurance chômage vont dans le même sens. Depuis 2023, quand le taux de chômage passe sous 9&nbsp;%, les nouveaux chômeurs sont indemnisés 25&nbsp;% moins longtemps.') +
+        CHUTE('Une partie du chômage sert à tenir les prix pour tout le monde.'),
+      src: [['Le mécanisme', 'Banque centrale européenne · Banque de France.'], ['La citation', 'Jerome Powell, conférence de presse de la Réserve fédérale, 2022, traduction.'], ['Durée d’indemnisation', 'Unédic · décret du 26 janvier 2023.'], ['Pour aller plus loin', 'Des économistes, de Kalecki (1943) à Shapiro et Stiglitz (1984), voient aussi dans le chômage un moyen de discipliner les salariés. À lire&nbsp;: <em>Le Choix du chômage</em>, Benoît Collombat et Damien Cuvillier, 2021.']],
       res: { label: 'D’où vient le chômage', real: 'des deux', learn: 'les banques centrales acceptent une part de chômage pour freiner les prix.' } },
 
     { id: '1.4', type: 'est', ch: 1,
       q: 'Parmi les allocataires du RSA, quelle part ne cherche pas d’emploi par découragement&nbsp;?',
       prompt: 'Ton estimation', min: 0, max: 50, step: 1, real: 2.2, fmt: pct, realTag: 'Réalité',
-      answer: '<p class="title"><span class="accent">2,2&nbsp;%</span>. La santé (16,2&nbsp;%) et la famille (14,9&nbsp;%) passent loin devant.</p>' +
-        '<p class="body">Dans toute la population de 15 à 64 ans, 0,3&nbsp;% sont inactifs par découragement. C’est plus chez les allocataires du RSA, mais loin derrière la santé et la famille.</p>',
-      phrase: ['Ils préfèrent rester au RSA.', 'Ceux qui ne cherchent pas d’emploi évoquent d’abord leur santé ou leur famille.', 'Contredite', '2,2&nbsp;% des allocataires ne cherchent pas par découragement.'],
+      answer: '<p class="title"><span class="accent">2,2&nbsp;%</span> des allocataires du RSA ne cherchent pas d’emploi par découragement.</p>' +
+        CHART('Allocataires du RSA qui ne cherchent pas d’emploi, selon la raison',
+          BAR('Santé, invalidité', '16,2&nbsp;%', 81, 'var(--cat-3)') + BAR('Raisons familiales', '14,9&nbsp;%', 74.5, 'var(--cat-3)') + BAR('Études, formation', '12,8&nbsp;%', 64, 'var(--cat-3)') +
+          BAR('Motifs temporaires', '3,7&nbsp;%', 18.5, 'var(--cat-3)') + BAR('Découragement', '2,2&nbsp;%', 11, 'var(--accent)', 'accent') + BAR('Retraite', '2,0&nbsp;%', 10, 'var(--cat-3)')) +
+        PROSE('Chaque barre est une part de l’ensemble des allocataires de 15 à 64 ans. Dans toute la population du même âge, 4,8&nbsp;% sont inactifs pour raison de santé, 3,3&nbsp;% pour raison familiale et 0,3&nbsp;% par découragement. Le découragement est donc plus fréquent chez les allocataires du RSA. Il reste rare, loin derrière la maladie, le handicap et les charges de famille.') +
+        CHUTE('Ce qui retient les allocataires, c’est d’abord la santé et la famille.'),
+      phrase: ['Cette question de la différence entre le travail et l’assistanat est aujourd’hui l’un des vrais cancers de la société française.', 'Près d’1 allocataire du RSA sur 3 ne cherche pas pour sa santé ou sa famille.', 'Contredite', '2,2&nbsp;% des allocataires ne cherchent pas par découragement.', 'Laurent Wauquiez, alors ministre des Affaires européennes, sur Europe&nbsp;1 le 9 mai 2011. La veille, il avait qualifié les «&nbsp;dérives de l’assistanat&nbsp;» de «&nbsp;cancer de la société française&nbsp;».'],
       src: [['Raisons de ne pas chercher', 'Insee, 2025, données 2024. Allocataires du RSA de 15 à 64 ans, raisons déclarées. Population de 15 à 64 ans pour la comparaison.']],
       res: { label: 'Découragés parmi les allocataires du RSA', learn: '2,2&nbsp;% seulement des allocataires du RSA ne cherchent pas d’emploi par découragement.' } },
 
     { id: '1.5', type: 'choice', ch: 1, ordinal: true,
       q: 'Un livreur gagne 1&nbsp;480&nbsp;€ brut par mois. Combien d’heures travaille-t-il par semaine&nbsp;?',
       choices: [['35', '35 heures'], ['45', '45 heures'], ['63', '63 heures']], right: '63',
-      answer: '<p class="title"><span class="accent">63 heures</span> déclarées, temps d’attente compris. Presque deux semaines de travail légal en une.</p>' +
-        '<div class="tiles two"><div class="tile"><b class="accent">63&nbsp;h</b><span>par semaine pour un livreur</span></div><div class="tile"><b>35&nbsp;h</b><span>durée légale</span></div></div>' +
-        '<div class="card"><span>Et aussi</span><p class="body">Un agriculteur travaille en moyenne 52,5 heures par semaine. Plus d’1 exploitant sur 6 vivait sous le seuil de pauvreté en 2020, contre 14,4&nbsp;% de l’ensemble de la population.</p></div>' +
-        '<p class="label">Les heures ne font pas le revenu.</p>',
-      phrase: ['Quand on fait des efforts, on finit par s’en sortir.', 'Des efforts pour s’en sortir, il en fait. Ils lui rapportent <strong class="accent">moins de 6&nbsp;€ brut de l’heure</strong>.', 'Contredite', 'Un livreur déclare 63 heures pour moins de 6&nbsp;€ brut de l’heure.'],
+      answer: '<p class="title">Des livreurs déclarent <span class="accent">63 heures</span> par semaine, temps d’attente compris. Presque deux semaines de travail légal en une.</p>' +
+        CHART('Heures de travail par semaine', BAR('Livreurs interrogés', '63&nbsp;h', 100, 'var(--accent)', 'accent') + BAR('Durée légale', '35&nbsp;h', 55.6, 'var(--cat-3)')) +
+        PROSE('Ces heures comptent l’attente entre deux commandes, qui n’est pas payée. D’autres métiers cumulent les heures sans assurer un revenu suffisant. Un agriculteur travaille en moyenne 52,5 heures par semaine. En 2020, plus d’1 exploitant agricole sur 6 vivait pourtant sous le seuil de pauvreté, contre 14,4&nbsp;% de l’ensemble de la population.') +
+        CHUTE('Travailler beaucoup ne garantit pas un revenu suffisant.'),
+      phrase: ['Travailler plus pour gagner plus.', 'Les livreurs interrogés travaillent presque deux fois la durée légale, pour <strong class="accent">moins de 6&nbsp;€ brut de l’heure</strong>.', 'Contredite', 'Un livreur déclare 63 heures pour moins de 6&nbsp;€ brut de l’heure.', 'Nicolas Sarkozy, slogan de sa campagne présidentielle de 2007.'],
       src: [['Livreurs', 'Enquête Santé-Course (IRD, Ined, Médecins du monde), mars 2026. 1&nbsp;004 livreurs à Paris et Bordeaux, heures déclarées, attente comprise, brut avant cotisations et frais.'], ['Agriculteurs', 'Trésor, 2024, données 2022 · Insee, 2025, données 2020.']],
       res: { label: 'Heures d’un livreur', real: '63 heures', learn: 'des livreurs déclarent 63 heures par semaine pour 1&nbsp;480&nbsp;€ brut.' } },
 
@@ -1165,17 +1197,24 @@ a.pill{color:var(--accent)}
       q: 'Caissières, aides à domicile, agents d’entretien&nbsp;: combien gagnent en moyenne les salariés de ces métiers dits de deuxième ligne&nbsp;?',
       intro: 'Salaire net par mois, en équivalent temps plein.',
       prompt: 'Ton estimation, par mois', min: 1000, max: 3000, step: 10, real: 1830, fmt: eur, realTag: 'Réalité',
-      answer: '<p class="title"><span class="accent">1&nbsp;830&nbsp;€</span> net par mois, contre 2&nbsp;549&nbsp;€ pour l’ensemble du privé.</p>' +
-        '<p class="body">Pour les aides à domicile&nbsp;: 1&nbsp;576&nbsp;€. 3 sur 4 travaillent à temps partiel. 4 fois sur 10, leur journée est coupée par une pause de trois heures, non payée. Le métier compte près de 100 accidents du travail pour 1&nbsp;000 salariés, presque trois fois la moyenne.</p>',
-      phrase: ['Chacun est payé à sa juste valeur.', 'Ces métiers sont payés comme les autres emplois peu qualifiés, quelle que soit leur utilité.', 'Contredite', 'Les métiers de deuxième ligne gagnent 1&nbsp;830&nbsp;€ net en moyenne.'],
-      src: [['Salaires', 'Insee, 2024, deuxième ligne, données 2022.'], ['Aides à domicile', 'Dares, 2021 · INRS, 2020 · Drees, 2025, données 2023.']],
+      answer: '<p class="title">Les salariés de ces métiers gagnent en moyenne <span class="accent">1&nbsp;830&nbsp;€ net</span> par mois, contre 2&nbsp;810&nbsp;€ pour les autres salariés du privé.</p>' +
+        CHART('Salaire net moyen par mois, en équivalent temps plein, 2022',
+          BAR('Métiers de deuxième ligne', '1&nbsp;830&nbsp;€', 65.1, 'var(--accent)', 'accent') + BAR('Employés et ouvriers, tous métiers', '1&nbsp;858&nbsp;€', 66.1, 'var(--cat-3)') + BAR('Autres salariés du privé', '2&nbsp;810&nbsp;€', 100, 'var(--cat-4)')) +
+        PROSE('Pour les aides à domicile, c’est 1&nbsp;576&nbsp;€. 3 sur 4 travaillent à temps partiel. 4 fois sur 10, leur journée est coupée par une pause de trois heures, non payée. Le métier compte près de 100 accidents du travail pour 1&nbsp;000 salariés, presque trois fois la moyenne. Pendant les confinements de 2020, ces métiers ont continué à travailler sur place.') +
+        CHUTE('Un salaire dit ce que le marché paie, pas ce qu’un travail apporte à la société.'),
+      phrase: ['Chacun est payé à sa juste valeur.', 'Ces métiers sont payés presque comme les autres emplois d’employés et d’ouvriers, quelle que soit leur utilité.', 'Contredite', 'Les métiers de deuxième ligne gagnent 1&nbsp;830&nbsp;€ net en moyenne.'],
+      src: [['Salaires', 'Insee Première n°&nbsp;2019, octobre 2024, données 2022. Salaires nets moyens en équivalent temps plein, secteur privé.'], ['Aides à domicile', 'Dares, 2021 · INRS, 2020 · Drees, 2025, données 2023.']],
       res: { label: 'Salaire des métiers de deuxième ligne', learn: 'les métiers de deuxième ligne gagnent 1&nbsp;830&nbsp;€ net par mois en moyenne.' } },
 
     { id: '1.7', type: 'est', ch: 1,
       pre: 'Les familles d’un seul parent sont les plus touchées par la pauvreté&nbsp;: 34&nbsp;%.',
       q: 'Parmi les parents qui élèvent seuls leurs enfants, quelle part sont des mères&nbsp;?',
       prompt: 'Ton estimation', min: 0, max: 100, step: 1, real: 82, fmt: pct, realTag: 'Réalité',
-      answer: '<p class="title"><span class="accent">82&nbsp;%</span> sont des mères.</p><p class="body">Près d’1 mère seule sur 4 est pauvre alors qu’elle travaille ou cherche un emploi.</p><p class="label">La pauvreté a souvent le visage d’une mère seule.</p>',
+      answer: '<p class="title"><span class="accent">82&nbsp;%</span> des parents qui élèvent seuls leurs enfants sont des mères.</p>' +
+        CHART('Parents qui élèvent seuls leurs enfants', '<div class="bar" style="height:28px"><div class="seg" style="width:82%;background:var(--accent);color:#fff">82&nbsp;%</div><div class="seg" style="width:18%;background:var(--cat-4)">18&nbsp;%</div></div>' +
+          '<div class="legend"><span><span class="sw" style="background:var(--accent)"></span>Mères</span><span><span class="sw" style="background:var(--cat-4)"></span>Pères</span></div>') +
+        PROSE('Un seul revenu doit couvrir le logement, la garde et les dépenses des enfants. 34&nbsp;% de ces familles vivent sous le seuil de pauvreté. Et le travail ne suffit pas toujours&nbsp;: près d’1 mère seule sur 4 est pauvre alors qu’elle travaille ou cherche un emploi.') +
+        CHUTE('La pauvreté a souvent le visage d’une mère seule.'),
       src: [['34&nbsp;% de pauvreté', 'Insee, données 2024, seuil à 60&nbsp;%.'], ['82&nbsp;% de mères', 'Sénat, rapport sur les familles monoparentales, 2024.'], ['1 mère seule sur 4', 'Insee, données 2021, seuil à 60&nbsp;%.']],
       res: { label: 'Mères parmi les parents seuls', learn: '82&nbsp;% des parents qui élèvent seuls leurs enfants sont des mères.' } },
 
@@ -1183,45 +1222,63 @@ a.pill{color:var(--accent)}
       q: 'En dix ans, la part de leurs revenus que les ménages consacrent au logement a-t-elle augmenté ou baissé&nbsp;?',
       groups: [['moy', 'En moyenne', 'baisse'], ['mod', 'Pour le quart le plus modeste', 'hausse']],
       options: [['hausse', 'A augmenté'], ['baisse', 'A baissé']],
-      answer: '<p class="title">En moyenne, elle a baissé. <span class="accent">Pour les plus modestes, elle a augmenté.</span></p>' +
-        '<div class="tiles two"><div class="tile"><b>16,8&nbsp;%</b><span>en moyenne en 2024, contre 18,3&nbsp;% en 2014</span></div><div class="tile"><b class="accent">32,1&nbsp;%</b><span>pour le quart le plus modeste, contre 31&nbsp;%</span></div></div>' +
-        '<p class="body">Leurs aides au logement ont baissé, de 9,8&nbsp;% à 6,9&nbsp;% de leurs revenus.</p>',
-      phrase: ['Se loger coûte de plus en plus cher.', 'Pas en moyenne. Pour les plus modestes, oui.', 'Nuancée', 'La part du logement a baissé en moyenne, augmenté pour les plus modestes.'],
-      src: [['Part du logement', 'Insee Première n°&nbsp;2128, 2026. Résidence principale, aides au logement déduites, 2014 et 2024.']],
+      answer: '<p class="title">En moyenne, la part du logement <span class="accent">a baissé</span> en dix ans. Pour le quart le plus modeste, elle a augmenté.</p>' +
+        CHART('Part des revenus consacrée au logement',
+          BAR('En moyenne, 2014', '18,3&nbsp;%', 52.3, 'var(--cat-4)') + BAR('En moyenne, 2024', '16,8&nbsp;%', 48, 'var(--cat-3)') +
+          BAR('Quart le plus modeste, 2014', '31&nbsp;%', 88.6, 'var(--cat-soft)') + BAR('Quart le plus modeste, 2024', '32,1&nbsp;%', 91.7, 'var(--accent)', 'accent')) +
+        PROSE('Les plus modestes ont perdu une partie de leurs aides au logement&nbsp;: elles sont passées de 9,8&nbsp;% à 6,9&nbsp;% de leurs revenus. Sur le long terme, la hausse touche tout le monde. Au début des années 2010, loyers, charges et énergie pesaient 23&nbsp;% du budget des ménages, contre 9&nbsp;% dans les années 1960. Deux fois et demie plus.') +
+        CHUTE('Le logement pèse bien plus lourd qu’avant. Et de plus en plus pour les plus modestes.'),
+      phrase: ['Se loger coûte de plus en plus cher.', 'Sur dix ans, pas en moyenne. Pour les plus modestes, oui.', 'Nuancée', 'La part du logement a baissé en moyenne, augmenté pour les plus modestes.'],
+      src: [['Part du logement', 'Insee Première n°&nbsp;2128, 2026. Résidence principale, aides au logement déduites, 2014 et 2024.'], ['Sur le long terme', 'Observatoire des inégalités, 2024, d’après l’Insee. Loyers, charges et énergie.']],
       res: { label: 'Poids du logement', learn: 'le logement pèse de plus en plus lourd pour les plus modestes, alors qu’il baisse en moyenne.' } },
 
     { id: '1.9', type: 'est', ch: 1,
       q: 'Combien d’années d’espérance de vie séparent les hommes les plus pauvres des plus riches&nbsp;?',
       prompt: 'Ton estimation', min: 0, max: 20, step: 1, real: 13, fmt: ans, realTag: 'Réalité',
-      answer: '<p class="title"><span class="accent">13 ans</span>&nbsp;: 72 ans pour les 5&nbsp;% les plus modestes, 85 ans pour les 5&nbsp;% les plus aisés.</p><p class="body">Chez les femmes&nbsp;: 80 ans contre 89 ans.</p>' +
-        '<p class="note">Le lien joue dans les deux sens. Selon l’Insee, un faible niveau de vie peut aussi être la conséquence d’une mauvaise santé.</p>',
-      phrase: ['La santé, ça ne s’achète pas.', 'Les plus aisés vivent pourtant en moyenne <strong class="accent">13 ans de plus</strong>.', 'Contredite', 'Les hommes les plus aisés vivent 13 ans de plus que les plus modestes.'],
-      src: [['Espérance de vie', 'Insee Première n°&nbsp;2085, décembre 2025. Espérance de vie à la naissance, 2020-2024.']],
+      answer: '<p class="title">Les hommes les plus pauvres vivent <span class="accent">13 ans de moins</span> que les plus riches&nbsp;: 72 ans contre 85 ans.</p>' +
+        CHART('Espérance de vie à la naissance, 2020-2024',
+          BAR('Hommes, 5&nbsp;% les plus modestes', '72 ans', 80, 'var(--accent)', 'accent') + BAR('Hommes, 5&nbsp;% les plus aisés', '85 ans', 94.4, 'var(--cat-4)') +
+          BAR('Femmes, 5&nbsp;% les plus modestes', '80 ans', 88.9, 'var(--cat-soft)') + BAR('Femmes, 5&nbsp;% les plus aisés', '89 ans', 98.9, 'var(--cat-4)')) +
+        PROSE('Chez les femmes, l’écart est de 9 ans. Les plus modestes vivent aussi plus souvent malades. À âge égal, les 10&nbsp;% les plus modestes ont 2 fois plus de maladies psychiatriques que les autres. Le lien joue dans les deux sens. Selon l’Insee, un faible niveau de vie peut aussi être la conséquence d’une mauvaise santé.') +
+        CHUTE('Les plus pauvres vivent moins longtemps et en moins bonne santé.'),
+      phrase: ['La santé, ça ne s’achète pas.', 'À âge égal, les 10&nbsp;% les plus modestes ont 2,8 fois plus de diabète.', 'Contredite', 'Les hommes les plus aisés vivent 13 ans de plus que les plus modestes.'],
+      src: [['Espérance de vie', 'Insee Première n°&nbsp;2085, décembre 2025. Espérance de vie à la naissance, 2020-2024.'], ['Maladies', 'Drees, Études et résultats n°&nbsp;1243, octobre 2022, données 2016-2017.']],
       res: { label: 'Écart d’espérance de vie', learn: '13 ans d’espérance de vie séparent les hommes les plus modestes des plus aisés.' } },
 
     { id: '1.11', type: 'text', ch: 1, btn: 'Passer au chapitre 2',
-      html: '<div class="stack gap-6"><span class="eyebrow">Fin du chapitre 1</span><h1>Ce que montrent les chiffres</h1></div>' +
-        '<ol class="takeaways"><li>Près de 3 adultes pauvres sur 10 ont un emploi. 1 sur 10 seulement est au chômage.</li><li>Il n’y a pas d’emploi pour tous. Travailler dur ne suffit pas toujours.</li><li>La pauvreté pèse d’abord sur les mères seules, sur le logement et jusque sur la santé.</li><li>Elle dure&nbsp;: plus de 7 personnes pauvres sur 10 le sont encore l’année suivante.</li></ol>',
-      src: [['La pauvreté qui dure', 'Insee, 2026. Mêmes personnes suivies de 2021 à 2024, seuil à 60&nbsp;%.']] },
+      html: '<div class="stack gap-6"><span class="eyebrow">Fin du chapitre 1</span><h1>Le travail ne suffit pas toujours.</h1></div>' +
+        '<ol class="takeaways"><li>Près de 3 adultes pauvres sur 10 ont un emploi. 1 sur 10 seulement est au chômage.</li>' +
+        '<li>Il n’y a pas d’emploi pour tous.</li>' +
+        '<li>La pauvreté pèse d’abord sur les mères seules, sur le logement et jusque sur la santé.</li>' +
+        '<li><span>Elle dure&nbsp;: plus de <span class="accent">7 personnes pauvres sur 10</span> le sont encore l’année suivante. 1 sur 6 seulement en sort sans y retomber dans les trois ans.</span></li>' +
+        '<li><span>Elle se transmet&nbsp;: <span class="accent">1 adulte sur 4</span> qui a connu la précarité adolescent vit dans la pauvreté, contre 1 sur 10 pour les autres.</span></li>' +
+        '<li><span>Devenir propriétaire jeune dépend de plus en plus du milieu. Chez les 25 à 44 ans les plus modestes, la part de propriétaires est passée de 34&nbsp;% à <span class="accent">16&nbsp;%</span> entre 1973 et 2013. Chez les plus aisés, de 43&nbsp;% à 66&nbsp;%.</span></li></ol>',
+      src: [['La pauvreté qui dure', 'Insee, 2026. Mêmes personnes suivies de 2021 à 2024, seuil à 60&nbsp;%.'], ['D’une génération à l’autre', 'France Stratégie (2024) et Haut-commissariat à la Stratégie et au Plan (2026). Pauvreté mesurée par les privations, et non par le revenu.'], ['Devenir propriétaire', 'Drees, Études et résultats n°&nbsp;961, 2016, d’après les enquêtes Logement de l’Insee de 1973 à 2013. Modestes et aisés&nbsp;: le quart au niveau de vie le plus bas et le plus haut.']] },
 
-    // ---------------- Chapitre 2 ----------------
-    { id: '2.0', type: 'multi', ch: 2, eyebrow: 'Chapitre 2 · Les aides',
+    { id: '2.0', type: 'multi', ch: 2, eyebrow: 'Chapitre 2 · À quoi servent les aides&nbsp;?',
       q: 'Toi ou ta famille, avez-vous déjà eu l’une de ces protections&nbsp;?', intro: 'Plusieurs réponses possibles.',
       choices: [['af', 'Allocations familiales'], ['al', 'Aide au logement'], ['bourse', 'Bourse d’études'], ['chomage', 'Allocation chômage'], ['conge', 'Congé maternité ou paternité'], ['soins', 'Soins remboursés par la Sécurité sociale'], ['aucune', 'Aucune', 1], ['nsp', 'Je préfère ne pas répondre', 1]],
-      after: 'Ces protections ne fonctionnent pas toutes de la même façon. Certaines compensent une perte de revenu, d’autres prennent en charge une dépense ou accompagnent un moment de la vie.' },
+      after: 'Chaque case cochée est une forme de solidarité. Ce chapitre regarde ce qu’elle change.' },
 
     { id: '2.1', type: 'avis', ch: 2,
       statement: '«&nbsp;Les minima sociaux découragent de travailler.&nbsp;»',
-      answer: '<p class="title"><span class="accent">63&nbsp;%</span> des Français le pensent. 82&nbsp;% jugent aussi ces aides indispensables.</p><p class="note">Une opinion, pas un constat. L’écran suivant donne les montants, toutes aides comprises.</p>',
-      src: [['Sondage', 'OpinionWay pour le Secours catholique, 16 au 22 avril 2026, 2&nbsp;008 personnes.']] },
+      answer: '<p class="title"><span class="accent">63&nbsp;%</span> des Français pensent que les minima sociaux découragent de travailler.</p>' +
+        CHART('Les Français et les minima sociaux',
+          BAR('Ils sont indispensables', '82&nbsp;%', 82, 'var(--cat-4)') + BAR('Ils sont mal répartis', '81&nbsp;%', 81, 'var(--cat-4)') +
+          BAR('Ils ne permettent pas de vivre dignement', '63&nbsp;%', 63, 'var(--cat-3)') + BAR('Ils découragent de travailler', '63&nbsp;%', 63, 'var(--accent)', 'accent')) +
+        PROSE('Les mêmes personnes jugent ces aides indispensables et trop faibles pour vivre dignement. Une majorité pense pourtant qu’elles découragent de travailler. C’est une opinion, pas un constat. Les écrans suivants donnent les montants, puis ce que les aides changent.') +
+        CHUTE('On juge ces aides indispensables. On s’en méfie aussi.'),
+      src: [['Sondage', 'OpinionWay pour le Secours catholique, enquête du 16 au 22 avril 2026 auprès de 2&nbsp;008 personnes.']] },
 
     { id: '2.2', type: 'est', ch: 2,
       q: 'Combien touche par mois une personne seule au RSA&nbsp;?', intro: 'Le montant de base, pour une personne sans autre ressource.',
       prompt: 'Ton estimation, par mois', min: 300, max: 1500, step: 10, real: 651.69, fmt: eur, realTag: 'Le RSA',
-      answer: '<p class="title"><span class="accent">651,69&nbsp;€</span> par mois, soit 43&nbsp;% du Smic net.</p><p class="body">Le Smic net à temps plein est de 1&nbsp;502&nbsp;€ par mois.</p>' +
-        '<div class="quote"><p class="body strong">Et avec les autres aides&nbsp;?</p><p class="body">Les aides au logement s’ajoutent. La prime d’activité complète les bas salaires. Toutes aides comprises, travailler au Smic rapporte <strong class="accent">environ 800&nbsp;€ de plus</strong> par mois.</p></div>' +
-        '<div class="stack gap-10 pt-4"><p class="label">Toutes aides comprises, personne seule locataire</p><div class="tiles two"><div class="tile"><b>873&nbsp;€</b><span>par mois sans emploi</span></div><div class="tile"><b class="accent">1&nbsp;673&nbsp;€</b><span>par mois au Smic à temps plein</span></div></div></div>',
-      src: [['651,69&nbsp;€ par mois', 'Décret n°&nbsp;2026-220 du 30 mars 2026, au 1<sup>er</sup> avril 2026.'], ['Smic net&nbsp;: 1&nbsp;502&nbsp;€', 'Smic au 1<sup>er</sup> décembre 2026, temps plein. 43&nbsp;%&nbsp;: notre calcul.'], ['873&nbsp;€ et 1&nbsp;673&nbsp;€', 'Drees, Minima sociaux, édition 2025, cas types de janvier 2025. À mettre à jour avec les cas types 2026.']],
+      answer: '<p class="title">Une personne seule au RSA touche <span class="accent">651,69&nbsp;€</span> par mois, soit 43&nbsp;% du Smic net.</p>' +
+        CHART('Par mois, pour une personne seule', BAR('RSA', '651,69&nbsp;€', 43.4, 'var(--accent)', 'accent') + BAR('Smic net à temps plein', '1&nbsp;502&nbsp;€', 100, 'var(--cat-4)')) +
+        CHART('Toutes aides comprises, personne seule locataire', BAR('Sans emploi', '873&nbsp;€', 52.2, 'var(--cat-3)') + BAR('Au Smic à temps plein', '1&nbsp;673&nbsp;€', 100, 'var(--accent)', 'accent')) +
+        PROSE('Les aides au logement s’ajoutent au RSA. La prime d’activité complète les bas salaires. Toutes aides comprises, travailler au Smic rapporte donc environ 800&nbsp;€ de plus par mois. Selon Anne Brunner, de l’Observatoire des inégalités, le Smic, les aides au logement et le RSA ont augmenté moins vite que le niveau de vie des classes moyennes.') +
+        CHUTE('Le RSA reste loin d’un salaire.'),
+      src: [['651,69&nbsp;€ par mois', 'Décret n°&nbsp;2026-220 du 30 mars 2026, au 1<sup>er</sup> avril 2026.'], ['Smic net&nbsp;: 1&nbsp;502&nbsp;€', 'Smic au 1<sup>er</sup> décembre 2026, temps plein. 43&nbsp;%&nbsp;: notre calcul.'], ['873&nbsp;€ et 1&nbsp;673&nbsp;€', 'Drees, Minima sociaux et prestations sociales, édition 2025, cas types de janvier 2025. La Drees ne publie pas d’édition en 2026.'], ['Anne Brunner', 'Observatoire des inégalités, sur France Inter, 1<sup>er</sup> décembre 2026.']],
       res: { label: 'Montant du RSA', learn: 'le RSA d’une personne seule, c’est 651,69&nbsp;€ par mois, 43&nbsp;% du Smic net.' } },
 
     { id: '2.3', type: 'text', ch: 2,
@@ -1234,83 +1291,125 @@ a.pill{color:var(--accent)}
       q: 'Chaque année, qu’est-ce qui représente le plus d’argent&nbsp;?',
       choices: [['nr', 'Le RSA que les gens ne demandent pas'], ['fraude', 'La fraude au RSA'], ['autant', 'À peu près autant']], right: 'nr',
       wrong: 'Pas tout à fait&nbsp;: le RSA non demandé pèse plus',
-      answer: '<p class="title">Le RSA non demandé&nbsp;: <span class="accent">environ 2,5 milliards&nbsp;€</span> par an.</p>' +
-        '<div class="tiles two"><div class="tile"><b class="accent">2,5&nbsp;Md€</b><span>de RSA non demandé (fin 2021)</span></div><div class="tile"><b>1,5&nbsp;Md€</b><span>de fraude au RSA (2023)</span></div></div>' +
-        '<p class="body">1 foyer sur 3 qui a droit au RSA ne le demande pas.</p><p class="note">Des ordres de grandeur, sur deux années différentes.</p>',
-      phrase: ['Les pauvres profitent des aides.', 'Beaucoup renoncent plutôt à une aide à laquelle ils ont droit.', 'Contredite', 'Le RSA non demandé pèse plus que la fraude au RSA.'],
-      src: [['Non-recours', 'Drees, Études et résultats n°&nbsp;1370, mai 2026, données fin 2021&nbsp;: 33 à 37&nbsp;% des foyers éligibles, environ 630 millions&nbsp;€ par trimestre.'], ['Fraude au RSA', 'Estimation Cnaf, données 2023, reprise par le Sénat.']],
+      answer: '<p class="title">Le RSA non demandé représente <span class="accent">environ 2,5 milliards&nbsp;€</span> par an, plus que la fraude au RSA.</p>' +
+        CHART('Chaque année, en milliards&nbsp;€', BAR('RSA non demandé (fin 2021)', '2,5&nbsp;Md€', 100, 'var(--accent)', 'accent') + BAR('Fraude au RSA (2023)', '1,5&nbsp;Md€', 60, 'var(--cat-3)')) +
+        PROSE('1 foyer sur 3 qui a droit au RSA ne le demande pas. Chaque trimestre, environ 630 millions&nbsp;€ restent ainsi non versés. Les deux chiffres portent sur des années différentes&nbsp;: ce sont des ordres de grandeur. Nicole Gautier, bénévole au Secours catholique depuis 1985, voit une raison à ce renoncement&nbsp;: «&nbsp;ils ont honte de demander&nbsp;».') +
+        CHUTE('Beaucoup de personnes renoncent à une aide à laquelle elles ont droit.'),
+      phrase: ['Les pauvres profitent des aides.', 'Le RSA qu’on ne demande pas pèse plus que la fraude au RSA.', 'Contredite', 'Le RSA non demandé pèse plus que la fraude au RSA.'],
+      src: [['Non-recours', 'Drees, Études et résultats n°&nbsp;1370, mai 2026, données fin 2021&nbsp;: 33 à 37&nbsp;% des foyers éligibles, environ 630 millions&nbsp;€ par trimestre.'], ['Fraude au RSA', 'Estimation Cnaf, données 2023, reprise par le Sénat.'], ['Nicole Gautier', '<em>Le Monde</em>, 21 novembre 2025.']],
       res: { label: 'Non-recours et fraude au RSA', real: 'le non-recours', learn: 'le RSA non demandé pèse plus que la fraude au RSA.' } },
 
     { id: '2.6', type: 'choice', ch: 2, ordinal: true,
       q: 'Dans toute la fraude estimée en France, quelle part vient de la fraude au RSA&nbsp;?',
       choices: [['5', 'Moins de 5&nbsp;%'], ['20', '5 à 20&nbsp;%'], ['50', '20 à 50&nbsp;%'], ['plus', 'Plus de 50&nbsp;%']], right: '5',
-      answer: '<p class="title"><span class="accent">1 à 2&nbsp;%</span> de toute la fraude estimée.</p>' +
-        '<div class="tiles two"><div class="tile"><b>80 à 120&nbsp;Md€</b><span>de fraude fiscale estimée</span></div><div class="tile"><b>14&nbsp;Md€</b><span>de fraude sociale</span></div></div>' +
-        '<p class="body">Dans la fraude sociale, plus de la moitié porte sur les cotisations des entreprises et des indépendants.</p><p class="note">Aucune estimation de la fraude fiscale n’est fiable, selon la Cour des comptes.</p>' +
-        '<p class="label">La fraude au RSA pèse peu dans la fraude totale.</p>',
+      answer: '<p class="title">La fraude au RSA représente <span class="accent">1 à 2&nbsp;%</span> de toute la fraude estimée, fiscale et sociale.</p>' +
+        '<div class="chart"><p class="chart-title">Fraude estimée, par an</p>' +
+        '<div class="row-between"><span class="label">Fiscale</span><span class="label">80 à 120&nbsp;Md€</span></div><div class="bar" style="height:28px"><div class="seg" style="width:66.7%;background:var(--cat-3)"></div><div class="seg hatch" style="width:33.3%"></div></div>' +
+        '<div class="row-between"><span class="label accent">Sociale</span><span class="label accent">14&nbsp;Md€</span></div><div class="bar" style="height:28px"><div class="seg" style="width:11.7%;background:var(--accent)"></div></div></div>' +
+        '<div class="chart"><p class="chart-title">Dans les 14&nbsp;milliards de fraude sociale</p>' +
+        '<div class="bar" style="height:28px"><div class="seg" style="width:52%;background:var(--cat-4);color:#fff">52&nbsp;%</div><div class="seg" style="width:25.3%;background:var(--cat-soft)">36&nbsp;%</div><div class="seg" style="width:10.7%;background:var(--accent)"></div><div class="seg hatch" style="width:12%"></div></div>' +
+        '<div class="legend"><span><span class="sw" style="background:var(--cat-4)"></span>Cotisations non versées</span><span><span class="sw" style="background:var(--cat-soft)"></span>Prestations</span><span><span class="sw" style="background:var(--accent)"></span>dont RSA&nbsp;: 1,5&nbsp;Md€</span><span><span class="sw seg hatch"></span>Non détaillé</span></div></div>' +
+        '<p class="prose">Plus de la moitié de la fraude sociale vient de cotisations que des entreprises et des indépendants ne versent pas. La fraude au RSA n’est qu’une partie des prestations. Ce qui est détecté reste loin de ces estimations&nbsp;: en 2023, 18&nbsp;milliards&nbsp;€ pour la fraude fiscale et 2&nbsp;milliards pour la sociale. Aucune estimation de la fraude fiscale n’est fiable, selon la Cour des comptes.</p>' +
+        '<p class="chute">Les pauvres ne sont pas les premiers fraudeurs.</p>',
       src: [['Fraude sociale', 'HCFiPS, note du 13 janvier 2026&nbsp;: 14 milliards&nbsp;€, dont 52&nbsp;% de cotisations.'], ['Fraude au RSA', 'Cnaf, données 2023, reprise par le Sénat.'], ['Fraude fiscale', 'Estimations reprises par Vie publique et des rapports parlementaires · Cour des comptes, décembre 2025.']],
       res: { label: 'Part de la fraude au RSA', real: '1 à 2&nbsp;%', learn: 'la fraude au RSA pèse 1 à 2&nbsp;% de toute la fraude estimée.' } },
 
-    { id: '2.7', type: 'text', ch: 2, btn: 'Passer au chapitre 3',
-      html: '<div class="stack gap-6"><span class="eyebrow">Fin du chapitre 2</span><h1>Ce que montrent les chiffres</h1></div>' +
-        '<ol class="takeaways"><li>Le RSA d’une personne seule, c’est 43&nbsp;% du Smic.</li><li>Sans les aides, plus d’1 personne sur 5 serait pauvre (21,7&nbsp;%). Avec, 15,4&nbsp;%. Elles sortent 4 millions de personnes de la pauvreté.</li><li>Laisser la pauvreté s’installer coûte cher&nbsp;: en soins, en échec scolaire.</li><li>Le RSA non demandé pèse plus que la fraude au RSA.</li></ol>',
-      src: [['Pauvreté avant et après les aides', 'Drees, avril 2026, données 2023, France métropolitaine.'], ['Coût de la pauvreté', 'Drees, 2022 · Insee, 2020.']] },
+    { id: '2.7', type: 'est', ch: 2,
+      pre: 'Laisser la pauvreté s’installer a aussi un coût.',
+      q: 'Quelle part des enfants de parents sans emploi quitte l’école sans diplôme du secondaire&nbsp;?',
+      prompt: 'Ton estimation', min: 0, max: 100, step: 1, real: 38, fmt: pct, realTag: 'Insee',
+      answer: '<p class="title"><span class="accent">38&nbsp;%</span> des enfants de parents sans emploi quittent l’école sans diplôme du secondaire, contre 4&nbsp;% des enfants de cadres.</p>' +
+        '<div class="chart"><p class="chart-title">Sortis sans diplôme du secondaire, dix ans après l’entrée en sixième</p>' +
+        '<div class="row-between"><span class="label accent">Parents sans emploi</span><span class="label accent">38&nbsp;%</span></div><div class="bar" style="height:28px"><div class="seg" style="width:76%;background:var(--accent)"></div></div>' +
+        '<div class="row-between"><span class="label">Parents ouvriers non qualifiés</span><span class="label">19&nbsp;%</span></div><div class="bar" style="height:28px"><div class="seg" style="width:38%;background:var(--cat-3)"></div></div>' +
+        '<div class="row-between"><span class="label">Parents cadres</span><span class="label">4&nbsp;%</span></div><div class="bar" style="height:28px"><div class="seg" style="width:8%;background:var(--cat-4)"></div></div></div>' +
+        '<div class="chart"><p class="chart-title">Soins remboursés par l’Assurance maladie, par ménage et par an</p>' +
+        '<div class="row-between"><span class="label accent">Ménages modestes</span><span class="label accent">6&nbsp;000&nbsp;€</span></div><div class="bar" style="height:28px"><div class="seg" style="width:100%;background:var(--accent)"></div></div>' +
+        '<div class="row-between"><span class="label">10&nbsp;% les plus aisés</span><span class="label">4&nbsp;400&nbsp;€</span></div><div class="bar" style="height:28px"><div class="seg" style="width:73.3%;background:var(--cat-4)"></div></div></div>' +
+        '<p class="prose">Selon la Drees, l’écart de soins tient surtout à un état de santé plus dégradé chez les ménages modestes. Pour l’OCDE, grandir dans un milieu défavorisé coûte en moyenne 3,4&nbsp;% de la richesse produite chaque année dans 27 pays européens. Ce coût additionne les emplois, les salaires et la santé perdus à l’âge adulte.</p>' +
+        '<p class="chute">La pauvreté a un coût pour toute la société.</p>',
+      phrase: ['On met un pognon de dingue dans les minima sociaux.', 'Ne pas aider coûte aussi, en soins comme en échec scolaire.', 'Nuancée', 'Laisser la pauvreté s’installer coûte cher à toute la société.', 'Emmanuel Macron, dans une vidéo de préparation d’un discours, publiée par sa conseillère presse le 12 juin 2018.'],
+      src: [['Sorties sans diplôme', 'Insee, France, portrait social, édition 2020. Élèves entrés en sixième en 2007, sans diplôme du secondaire dix ans plus tard. Cadres&nbsp;: avec professions libérales et chefs d’entreprise.'], ['Soins remboursés', 'Drees, Études et résultats n°&nbsp;1220, février 2022, données 2017. Ménages modestes&nbsp;: du 2e au 4e dixième de niveau de vie. Le premier dixième, plus jeune en moyenne, reçoit moins. L’écart tient surtout à un état de santé plus dégradé.'], ['Coût pour la société', 'OCDE, Clarke, Bonnet, Flores et Thévenon, 2022. Moyenne de 27 pays européens&nbsp;: emplois, salaires et santé perdus, recettes publiques perdues et prestations versées.']],
+      res: { label: 'Sans diplôme, enfants de parents sans emploi', learn: '38&nbsp;% des enfants de parents sans emploi quittent l’école sans diplôme du secondaire.' } },
 
-    // ---------------- Chapitre 3 ----------------
-    { id: '3.0', type: 'multi', ch: 3, eyebrow: 'Chapitre 3 · Les plus riches et l’argent public',
+    { id: '2.8', type: 'text', ch: 2, btn: 'Passer au chapitre 3',
+      html: '<div class="stack gap-6"><span class="eyebrow">Fin du chapitre 2</span><h1>Les aides font reculer la pauvreté.</h1></div>' +
+        '<div class="chart"><p class="chart-title">Part de la population pauvre</p>' +
+        '<div class="row-between"><span class="label">Sans les aides</span><span class="label">21,7&nbsp;%</span></div><div class="bar" style="height:28px"><div class="seg" style="width:86.8%;background:var(--cat-4)"></div></div>' +
+        '<div class="row-between"><span class="label accent">Avec les aides</span><span class="label accent">15,4&nbsp;%</span></div><div class="bar" style="height:28px"><div class="seg" style="width:61.6%;background:var(--accent)"></div></div></div>' +
+        '<ol class="takeaways"><li><span>Elles la réduisent de près d’un tiers et en sortent <span class="accent">4 millions de personnes</span>.</span></li>' +
+        '<li>Le RSA d’une personne seule, c’est 43&nbsp;% du Smic.</li>' +
+        '<li>Ne pas aider coûte aussi, en soins comme en échec scolaire.</li>' +
+        '<li>Le RSA non demandé pèse plus que la fraude au RSA, qui représente 1 à 2&nbsp;% de toute la fraude estimée.</li></ol>',
+      src: [['Pauvreté avant et après les aides', 'Drees, avril 2026, données 2023, France métropolitaine.']] },
+
+    { id: '3.0', type: 'multi', ch: 3, eyebrow: 'Chapitre 3 · Tout en haut, le mérite&nbsp;?',
       q: 'Pour tes études, ton logement ou ton permis, sur qui as-tu pu compter&nbsp;?', intro: 'Plusieurs réponses possibles.',
       choices: [['famille', 'Ma famille'], ['aide', 'Une bourse ou une aide publique'], ['moi', 'Moi-même (mon travail, mes économies)'], ['personne', 'Personne', 1], ['nsp', 'Je préfère ne pas répondre', 1]],
       after: 'Un coup de main au départ change beaucoup de choses. Ce chapitre regarde ce que ça donne tout en haut de l’échelle.' },
 
-    { id: '3.1', type: 'est', ch: 3,
+    { id: '3.1', type: 'est', ch: 3, or: true,
       q: 'Parmi les 10 premières fortunes professionnelles de France, combien sont des héritages&nbsp;?',
       prompt: 'Ton estimation', min: 0, max: 10, step: 1, real: 6, fmt: sur10, realTag: 'Réalité',
-      answer: '<p class="title"><span class="accent">6 sur 10</span>&nbsp;: Hermès, Wertheimer, Bettencourt Meyers, Saadé, Dassault, Besnier.</p>' +
-        '<p class="body">Les 4 autres ont été fondées ou agrandies par leur propriétaire&nbsp;: Arnault, Niel, Mulliez et Pinault.</p>' +
-        '<p class="body">Au-delà des milliardaires, le 0,1&nbsp;% des héritiers les mieux dotés reçoit en moyenne 13 millions&nbsp;€, environ 180 fois l’héritage médian.</p>',
-      phrase: ['Si on est riche, c’est qu’on a travaillé dur.', 'Pour 4 fortunes sur 10, le travail du fondateur a beaucoup compté. Pour les 6 autres, tout a commencé par un héritage.', 'Nuancée', '6 des 10 premières fortunes sont des héritages.'],
-      src: [['Classement', 'Challenges, juillet 2026. Bernard Arnault est l’actionnaire majoritaire du magazine depuis fin 2025. Origine des fortunes&nbsp;: notre classement.'], ['Héritages', 'Conseil d’analyse économique, note n°&nbsp;69, 2021.']],
+      answer: '<p class="title"><span class="accent">6 des 10</span> premières fortunes professionnelles de France sont des héritages.</p>' +
+        CHART('Les 10 premières fortunes professionnelles', '<div class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>' +
+          '<div class="legend"><span><span class="sw" style="background:var(--gold)"></span>Héritées&nbsp;: Hermès, Wertheimer, Bettencourt Meyers, Saadé, Dassault, Besnier</span><span><span class="sw" style="background:var(--cat-4)"></span>Fondées ou agrandies&nbsp;: Arnault, Niel, Mulliez, Pinault</span></div>') +
+        PROSE('Les fondateurs ont souvent eu un coup de pouce public. Bernard Arnault rachète Boussac, renfloué par l’argent public. François Pinault rachète l’assureur Executive Life avec le Crédit lyonnais, alors public. Xavier Niel fait ses débuts sur le Minitel, un réseau public. Plus bas aussi, l’héritage creuse les écarts. Le 0,1&nbsp;% des héritiers les mieux dotés reçoit en moyenne 13 millions&nbsp;€. La moitié d’une génération hérite de moins de 70&nbsp;000&nbsp;€.') +
+        CHUTE('Au sommet, la fortune vient le plus souvent de l’héritage.'),
+      phrase: ['Il y a des hommes et des femmes qui réussissent parce qu’ils ont des talents.', 'Pour 4 fortunes sur 10, le travail du fondateur a beaucoup compté. Pour les 6 autres, tout a commencé par un héritage.', 'Nuancée', '6 des 10 premières fortunes sont des héritages.', 'Emmanuel Macron, lors de sa première interview télévisée de président, sur TF1, le 15 octobre 2017.'],
+      src: [['Classement', 'Challenges, juillet 2026. Bernard Arnault est l’actionnaire majoritaire du magazine depuis fin 2025. Origine des fortunes&nbsp;: notre classement.'], ['Coups de pouce publics', 'Boussac&nbsp;: Larousse, 1982 · Executive Life&nbsp;: ministère américain de la Justice, 2003.'], ['Héritages', 'Conseil d’analyse économique, note n°&nbsp;69, 2021.']],
       res: { label: 'Fortunes héritées', learn: '6 des 10 premières fortunes professionnelles de France sont des héritages.' } },
 
-    { id: '3.2', type: 'est', ch: 3,
+    { id: '3.2', type: 'est', ch: 3, or: true,
       q: 'Quelle part du patrimoine détiennent les 10&nbsp;% les mieux dotés&nbsp;?',
-      prompt: 'Ton estimation', min: 0, max: 100, step: 1, real: 45, fmt: pct, realTag: 'Réalité',
-      answer: '<p class="title"><span class="accent">45&nbsp;%</span>, près de la moitié.</p><p class="body">La moitié la moins dotée en détient 7&nbsp;%. Le patrimoine est encore plus concentré que les revenus.</p>' +
-        '<div class="tiles two"><div class="tile"><b>600&nbsp;€</b><span>de revenus du patrimoine par an pour la moitié la plus modeste</span></div><div class="tile"><b class="accent">16&nbsp;600&nbsp;€</b><span>pour les 10&nbsp;% les plus aisés</span></div></div>',
-      src: [['Patrimoine', 'Insee Focus n°&nbsp;371, décembre 2025, patrimoine brut début 2024. 45&nbsp;%&nbsp;: notre calcul.'], ['Revenus du patrimoine', 'Insee, 2023, par unité de consommation.']],
+      prompt: 'Ton estimation', min: 0, max: 100, step: 1, real: 48, fmt: pct, realTag: 'Réalité',
+      answer: '<p class="title">Les 10&nbsp;% les mieux dotés détiennent <span class="accent">48&nbsp;% du patrimoine</span>, près de la moitié.</p>' +
+        CHART('Patrimoine brut des ménages, début 2024',
+          '<p class="label">Les ménages</p><div class="bar" style="height:28px"><div class="seg" style="width:50%;background:var(--accent);color:#fff">50&nbsp;%</div><div class="seg" style="width:40%;background:var(--cat-4)">40&nbsp;%</div><div class="seg" style="width:10%;background:var(--gold)"></div></div>' +
+          '<p class="label">Ce qu’ils possèdent</p><div class="bar" style="height:28px"><div class="seg" style="width:7%;background:var(--accent)"></div><div class="seg" style="width:45%;background:var(--cat-4)">45&nbsp;%</div><div class="seg" style="width:48%;background:var(--gold)"></div></div>' +
+          '<div class="legend"><span><span class="sw" style="background:var(--accent)"></span>La moitié la moins dotée&nbsp;: 7&nbsp;%</span><span><span class="sw" style="background:var(--cat-4)"></span>Les 40&nbsp;% suivants&nbsp;: 45&nbsp;%</span><span><span class="sw" style="background:var(--gold)"></span>Les 10&nbsp;% les mieux dotés&nbsp;: 48&nbsp;%</span></div>') +
+        PROSE('Il faut au moins 857&nbsp;700&nbsp;€ de patrimoine pour faire partie des 10&nbsp;% les mieux dotés. Les 10&nbsp;% les moins dotés possèdent moins de 6&nbsp;200&nbsp;€. Ce patrimoine brut compte le logement, l’épargne, les placements et les biens professionnels, avant déduction des emprunts. Il rapporte aussi des revenus&nbsp;: 600&nbsp;€ par an pour la moitié la plus modeste, 16&nbsp;600&nbsp;€ pour les 10&nbsp;% les plus aisés.') +
+        CHUTE('Le patrimoine est encore plus concentré que les revenus.'),
+      src: [['Patrimoine', 'Insee Focus n°&nbsp;371, décembre 2025, patrimoine brut début 2024&nbsp;: 47,9&nbsp;% pour les 10&nbsp;% les mieux dotés, 7&nbsp;% pour la moitié la moins dotée. 45&nbsp;%&nbsp;: notre calcul.'], ['Seuils', 'Insee, patrimoine brut début 2024, repris par Vie publique.'], ['Revenus du patrimoine', 'Insee, 2023, par unité de consommation.']],
       res: { label: 'Patrimoine des 10&nbsp;% les mieux dotés', learn: 'les 10&nbsp;% les mieux dotés détiennent près de la moitié du patrimoine.' } },
 
-    { id: '3.3', type: 'choice', ch: 3, ordinal: true,
+    { id: '3.3', type: 'choice', ch: 3, ordinal: true, or: true,
       pre: 'Le pacte Dutreil exonère d’impôt les trois quarts d’une entreprise familiale transmise. En 2024, il a coûté 5,5 milliards&nbsp;€.',
       q: 'Les deux tiers de cette somme sont allés à combien de personnes&nbsp;?',
       choices: [['110', '110'], ['11000', '11&nbsp;000'], ['1m', '1,1 million']], right: '110',
-      answer: '<p class="title"><span class="accent">110 personnes</span>, 1&nbsp;% des bénéficiaires.</p><p class="body">Le pacte vise à faciliter la transmission des entreprises familiales. Avec lui, l’impôt moyen sur ces transmissions tombe à 8&nbsp;% au lieu de 34&nbsp;%.</p>',
-      phrase: ['Les aides, c’est pour les assistés.', 'Les «&nbsp;assistés&nbsp;» ne sont pas toujours ceux qu’on croit&nbsp;: cette aide fiscale est allée pour les deux tiers à 110 personnes.', 'Nuancée', 'Les deux tiers du pacte Dutreil sont allés à 110 personnes.'],
-      src: [['Pacte Dutreil', 'Cour des comptes, «&nbsp;Le pacte Dutreil&nbsp;», novembre 2025 · loi de finances 2026&nbsp;: conditions durcies, taux inchangé.']],
+      answer: '<p class="title">Les deux tiers de cet avantage fiscal sont allés à <span class="accent">110 personnes</span>, 1&nbsp;% des bénéficiaires.</p>' +
+        CHART('Coût du pacte Dutreil en 2024&nbsp;: 5,5 milliards&nbsp;€', '<div class="bar" style="height:28px"><div class="seg" style="width:65.5%;background:var(--gold)"></div><div class="seg hatch-or" style="width:34.5%"></div></div>' +
+          '<div class="legend"><span><span class="sw" style="background:var(--gold)"></span>110 personnes&nbsp;: 3,6&nbsp;Md€</span><span><span class="sw hatch-or"></span>Les 99&nbsp;% suivants&nbsp;: 1,9&nbsp;Md€</span></div>') +
+        CHART('Impôt moyen sur ces transmissions', BAR('Sans le pacte', '34&nbsp;%', 100, 'var(--cat-4)') + BAR('Avec le pacte', '8&nbsp;%', 23.5, 'var(--gold)', 'accent')) +
+        PROSE('Le pacte vise à faciliter la transmission des entreprises familiales. Les héritiers doivent garder les parts plusieurs années. L’exonération porte sur la valeur de l’entreprise&nbsp;: plus elle est grande, plus l’avantage est gros. La loi de finances 2026 a durci les conditions, sans toucher au taux.') +
+        CHUTE('Les aides aux plus fortunés passent rarement pour de l’assistanat.'),
+      phrase: ['Les aides, c’est pour les assistés.', 'L’État aide aussi les plus fortunés. Et cette aide est très concentrée.', 'Nuancée', 'Les deux tiers du pacte Dutreil sont allés à 110 personnes.'],
+      src: [['Pacte Dutreil', 'Cour des comptes, «&nbsp;Le pacte Dutreil&nbsp;», novembre 2025 · Assemblée nationale, audition du 9 décembre 2025 · loi de finances 2026&nbsp;: conditions durcies, taux inchangé.']],
       res: { label: 'Bénéficiaires du pacte Dutreil', real: '110 personnes', learn: 'les deux tiers du pacte Dutreil, 3,6 milliards&nbsp;€, sont allés à 110 personnes.' } },
 
-    { id: '3.4', type: 'choice', ch: 3, ordinal: true,
+    { id: '3.4', type: 'choice', ch: 3, ordinal: true, or: true,
       pre: 'Chaque année, l’État verse 60 milliards&nbsp;€ d’aides aux ménages modestes.',
       q: 'Et en aides ciblées aux entreprises&nbsp;?',
       choices: [['moins', 'Moins'], ['autant', 'À peu près autant'], ['x2', 'Environ 2 fois plus'], ['x3', 'Environ 3 fois plus'], ['plus3', 'Plus de 3 fois plus']], right: 'autant',
-      answer: '<p class="title"><span class="accent">À peu près autant</span>&nbsp;: 59,8 milliards&nbsp;€ d’aides ciblées aux entreprises.</p>' +
-        '<div class="stack gap-8"><div class="row-between"><span class="label">Ménages modestes</span><span class="label">60&nbsp;Md€</span></div><div class="bar" style="height:28px"><div class="seg" style="width:27.3%;background:var(--cat-3)"></div></div>' +
-        '<div class="row-between"><span class="label accent">Entreprises</span><span class="label accent">166&nbsp;Md€</span></div><div class="bar" style="height:28px"><div class="seg" style="width:27.2%;background:var(--accent)"></div><div class="seg" style="width:48.3%;background:var(--cat-soft)"></div></div>' +
-        '<div class="legend"><span><span class="sw" style="background:var(--accent)"></span>Aides ciblées&nbsp;: 59,8&nbsp;Md€</span><span><span class="sw" style="background:var(--cat-soft)"></span>Mesures générales&nbsp;: 106,3&nbsp;Md€</span></div></div>' +
-        '<p class="body">Les mesures générales&nbsp;: baisses de cotisations (64,7), taux réduits de TVA (22,6), formation et alternance (19,1).</p>' +
-        '<div class="card"><span>Les baisses de cotisations</span><p class="body">Elles visent l’emploi peu payé&nbsp;: effet positif jusqu’à 1,6 Smic, très faible au-delà. En 2024, une partie allait pourtant jusqu’à 2,5 et 3,5 Smic. Depuis 2026, une réduction unique s’arrête à 3 Smic.</p></div>' +
-        '<div class="card"><span>Certaines aides soutiennent l’activité, d’autres posent question</span><p class="body">Le crédit d’impôt recherche coûte plus de 8 milliards&nbsp;€ par an. Pour les grandes entreprises, les évaluations ne trouvent pas d’effet sur l’innovation. Michelin a reçu des dizaines de millions&nbsp;€ d’aides publiques en 2023. En 2024, le groupe a versé près d’1 milliard&nbsp;€ de dividendes et annoncé 1&nbsp;254 suppressions d’emplois en France.</p></div>',
-      phrase: ['L’argent public va aux pauvres.', 'Une partie, oui. Mais autant va aux entreprises en aides ciblées, et elles profitent en plus de mesures générales.', 'Nuancée', 'Les entreprises reçoivent autant d’aides ciblées que les ménages modestes.'],
-      src: [['Ménages modestes', 'Drees, 2025, données 2024&nbsp;: minima sociaux 33,3, prime d’activité 10,6, aides au logement 16,1 milliards. Total&nbsp;: notre calcul.'], ['Entreprises', '«&nbsp;Aides publiques aux entreprises&nbsp;», annexe au projet de loi de finances 2027, octobre 2026&nbsp;: socle 59,8, ensemble élargi 166 milliards.'], ['Baisses de cotisations', 'CAE, note n°&nbsp;49, 2019 · Bozio et Wasmer, 2024.'], ['Crédit d’impôt recherche et Michelin', 'Évaluation nationale, 2021 · Sénat, rapport n°&nbsp;808, 2025 · Michelin, communiqué du 18 septembre 2025.']],
+      answer: '<p class="title">Les aides ciblées aux entreprises pèsent <span class="accent">à peu près autant</span> que celles aux ménages modestes&nbsp;: 59,8 milliards&nbsp;€. Avec les mesures générales, le total atteint 166 milliards.</p>' +
+        CHART('Aides publiques par an',
+          '<div class="row-between"><span class="label prune">Ménages modestes</span><span class="label prune">60&nbsp;Md€</span></div><div class="bar" style="height:28px"><div class="seg" style="width:36.1%;background:var(--accent)"></div></div>' +
+          '<div class="row-between"><span class="label accent">Entreprises</span><span class="label accent">166&nbsp;Md€</span></div><div class="bar" style="height:28px"><div class="seg" style="width:36%;background:var(--gold)"></div><div class="seg" style="width:64%;background:var(--gold-pale)"></div></div>' +
+          '<div class="legend"><span><span class="sw" style="background:var(--gold)"></span>Aides ciblées&nbsp;: 59,8&nbsp;Md€</span><span><span class="sw" style="background:var(--gold-pale)"></span>Mesures générales&nbsp;: 106,3&nbsp;Md€</span></div>') +
+        PROSE('Les mesures générales sont surtout des baisses de cotisations, 64,7 milliards. Elles visent l’emploi peu payé et n’ont d’effet que jusqu’à 1,6 Smic. En 2024, une partie allait pourtant jusqu’à 3,5 Smic. Le crédit d’impôt recherche coûte plus de 8 milliards par an, sans effet mesuré sur l’innovation des grandes entreprises. Michelin a reçu des dizaines de millions&nbsp;€ d’aides publiques en 2023. En 2024, le groupe a versé près d’1 milliard&nbsp;€ de dividendes et annoncé 1&nbsp;254 suppressions d’emplois en France.') +
+        CHUTE('Avec toutes les mesures, les entreprises reçoivent près de trois fois plus.'),
+      phrase: ['L’argent public va aux pauvres.', 'Une partie, oui. Mais autant va aux entreprises en aides ciblées. Elles profitent en plus de mesures générales.', 'Nuancée', 'Les entreprises reçoivent autant d’aides ciblées que les ménages modestes.'],
+      src: [['Ménages modestes', 'Drees, 2025, données 2024&nbsp;: minima sociaux 33,3, prime d’activité 10,6, aides au logement 16,1 milliards. Total&nbsp;: notre calcul.'], ['Entreprises', '«&nbsp;Aides publiques aux entreprises&nbsp;», annexe au projet de loi de finances 2027, octobre 2026&nbsp;: socle 59,8, ensemble élargi 166 milliards. Mesures générales&nbsp;: baisses de cotisations 64,7, taux réduits de TVA 22,6, formation et alternance 19,1 milliards.'], ['Baisses de cotisations', 'CAE, note n°&nbsp;49, 2019 · Bozio et Wasmer, 2024. Depuis 2026, une réduction unique s’arrête à 3 Smic.'], ['Crédit d’impôt recherche et Michelin', 'Évaluation nationale, 2021 · Sénat, rapport n°&nbsp;808, 2025 · Michelin, communiqué du 18 septembre 2025.']],
       res: { label: 'Aides ciblées aux entreprises', real: 'à peu près autant', learn: 'les entreprises reçoivent autant d’aides ciblées que les ménages modestes.' } },
 
     { id: '3.5', type: 'choice', ch: 3,
       q: 'Qu’est-ce qui rapporte le plus à l’État&nbsp;: la TVA, que tout le monde paie, ou l’impôt sur le revenu&nbsp;?',
       choices: [['tva', 'La TVA'], ['ir', 'L’impôt sur le revenu'], ['autant', 'À peu près autant']], right: 'tva',
       wrong: 'Pas tout à fait&nbsp;: c’est la TVA',
-      answer: '<p class="title"><span class="accent">La TVA</span>, deux fois plus que l’impôt sur le revenu.</p>' +
-        '<div class="tiles two"><div class="tile"><b class="accent">211,7&nbsp;Md€</b><span>de TVA en 2025</span></div><div class="tile"><b>94,9&nbsp;Md€</b><span>d’impôt sur le revenu</span></div></div>' +
-        '<p class="body">En 2022, les 10&nbsp;% les plus pauvres ont payé 19 milliards&nbsp;€ de taxes sur leurs achats.</p>',
+      answer: '<p class="title">La TVA rapporte <span class="accent">deux fois plus</span> que l’impôt sur le revenu.</p>' +
+        CHART('Recettes de l’État en 2025', BAR('TVA', '211,7&nbsp;Md€', 100, 'var(--accent)', 'accent') + BAR('Impôt sur le revenu', '94,9&nbsp;Md€', 44.8, 'var(--cat-3)')) +
+        PROSE('La TVA a le même taux pour tous. Les plus modestes dépensent presque tout ce qu’ils gagnent&nbsp;: elle pèse donc plus lourd dans leur budget. En 2022, les 10&nbsp;% les plus pauvres ont payé 19 milliards&nbsp;€ de taxes sur leurs achats. L’impôt sur le revenu, lui, augmente avec les revenus.') +
+        CHUTE('Tout le monde paie des impôts. Les plus pauvres aussi.'),
       phrase: ['Les pauvres ne paient pas d’impôts.', 'C’est vrai pour l’impôt sur le revenu&nbsp;: plus de la moitié des foyers n’en paient pas. Mais tout le monde paie la TVA.', 'Nuancée', 'Plus de la moitié des foyers ne paient pas d’impôt sur le revenu, mais tous paient la TVA.'],
       src: [['TVA et impôt sur le revenu', 'DGFiP Statistiques n°&nbsp;43, mars 2026, recettes 2025.'], ['19 milliards', 'Insee Première n°&nbsp;2022, novembre 2024, données 2022.'], ['Foyers imposés', 'DGFiP Statistiques n°&nbsp;53, novembre 2026&nbsp;: 47,7&nbsp;% en 2025.']],
       res: { label: 'TVA et impôt sur le revenu', real: 'la TVA', learn: 'la TVA, que tout le monde paie, rapporte deux fois plus que l’impôt sur le revenu.' } },
@@ -1318,47 +1417,45 @@ a.pill{color:var(--accent)}
     { id: '3.6', type: 'est', ch: 3,
       q: 'Sur 100&nbsp;€ de soins, combien un Français paie-t-il de sa poche&nbsp;?',
       prompt: 'Ton estimation', min: 0, max: 50, step: 1, real: 10, fmt: eur, realTag: 'Réalité',
-      answer: '<p class="title"><span class="accent">Environ 10&nbsp;€</span>, contre environ 15&nbsp;€ en moyenne dans l’Union européenne.</p><p class="body">Une année de licence coûte 178&nbsp;€, contre 9&nbsp;790&nbsp;£ en Angleterre.</p>' +
-        '<p class="label">Chacun profite des impôts à un moment de sa vie&nbsp;: à l’école, à l’hôpital, à la retraite.</p>',
-      phrase: ['On paie trop d’impôts, pour rien.', 'On paie beaucoup, c’est vrai&nbsp;: la France prélève 45&nbsp;% de sa richesse, contre 40&nbsp;% en moyenne dans l’Union européenne. Une partie revient en soins et en études moins chers.', 'Nuancée', 'Les Français paient environ 10&nbsp;€ sur 100&nbsp;€ de soins.'],
-      src: [['Reste à charge', 'Drees, comptes de la santé 2025, données 2023&nbsp;: 10,2&nbsp;% (Union européenne&nbsp;: 14,8&nbsp;%).'], ['Droits d’inscription', 'Arrêté 2026-2027 · Angleterre&nbsp;: plafond 2026-2027, payé par un prêt remboursé sur le salaire.'], ['Prélèvements', 'Eurostat, 2024.']],
+      answer: '<p class="title">Sur 100&nbsp;€ de soins, un Français paie <span class="accent">environ 10&nbsp;€</span> de sa poche, contre 15&nbsp;€ en moyenne dans l’Union européenne.</p>' +
+        CHART('Payé de sa poche, sur 100&nbsp;€ de soins', BAR('France', '10,2&nbsp;€', 68.9, 'var(--accent)', 'accent') + BAR('Union européenne', '14,8&nbsp;€', 100, 'var(--cat-4)')) +
+        CHART('Une année de licence à l’université publique', BAR('France', '178&nbsp;€', 2, 'var(--accent)', 'accent') + BAR('Angleterre', '9&nbsp;790&nbsp;£', 100, 'var(--cat-4)')) +
+        PROSE('Sur 1&nbsp;000&nbsp;€ d’impôts, 561&nbsp;€ servent à se protéger face à la maladie, la vieillesse, le chômage ou l’arrivée d’un enfant. Pour les employés et les ouvriers, le bilan est à l’équilibre&nbsp;: ils reçoivent à peu près autant qu’ils paient, en prestations et en services publics. En Angleterre, l’étudiant paie sa licence avec un prêt, qu’il rembourse ensuite sur son salaire.') +
+        CHUTE('Chacun profite des impôts à un moment de sa vie&nbsp;: à l’école, à l’hôpital, à la retraite.'),
+      phrase: ['Je suis très sensible à ce ras-le-bol fiscal que je ressens de la part de nos concitoyens.', 'On paie beaucoup, c’est vrai&nbsp;: la France prélève 45&nbsp;% de sa richesse, contre 40&nbsp;% en moyenne dans l’Union européenne. Une partie revient en soins et en études moins chers.', 'Nuancée', 'Les Français paient environ 10&nbsp;€ sur 100&nbsp;€ de soins.', 'Pierre Moscovici, ministre de l’Économie et des Finances, sur France Inter, en août 2013.'],
+      src: [['Reste à charge', 'Drees, comptes de la santé 2025, données 2023&nbsp;: 10,2&nbsp;% (Union européenne&nbsp;: 14,8&nbsp;%).'], ['Droits d’inscription', 'Arrêté 2026-2027 · Angleterre&nbsp;: plafond 2026-2027, payé par un prêt remboursé sur le salaire.'], ['Ce que financent les impôts', 'Ministère de l’Économie, 2024 · Insee, 2026, données 2023, prestations et services publics compris.'], ['Prélèvements', 'Eurostat, 2024.']],
       res: { label: 'Reste à charge sur les soins', learn: 'sur 100&nbsp;€ de soins, un Français paie environ 10&nbsp;€ de sa poche.' } },
 
-    { id: '3.7', type: 'choice', ch: 3,
+    { id: '3.7', type: 'choice', ch: 3, or: true,
       q: 'En proportion de ce qu’ils gagnent, les 75 foyers les plus riches paient-ils plus ou moins d’impôts que les 0,1&nbsp;% les plus riches&nbsp;?',
       choices: [['plus', 'Plus'], ['moins', 'Moins'], ['autant', 'Autant']], right: 'moins',
       wrong: 'Pas tout à fait&nbsp;: ils paient moins',
-      answer: '<p class="title"><span class="accent">Moins</span>&nbsp;: 26&nbsp;%, contre 46&nbsp;%.</p><p class="body">Un dividende versé à une personne est taxé à 31,4&nbsp;%. Versé à sa holding, il l’est à 1,25&nbsp;%.</p>' +
-        '<p class="note">Ces taux portent sur le revenu «&nbsp;économique&nbsp;», bénéfices gardés dans les holdings compris. Les données datent de 2016, avant la réforme de 2018. D’autres calculs, sur le seul revenu des ménages, ne trouvent pas cet écart.</p>',
+      answer: '<p class="title">Les 75 foyers les plus riches <span class="accent">paient moins</span>, en proportion&nbsp;: 26&nbsp;%, contre 46&nbsp;% pour les 0,1&nbsp;% les plus riches.</p>' +
+        CHART('Impôts payés, en part du revenu', BAR('0,1&nbsp;% les plus riches (37&nbsp;800 foyers)', '46&nbsp;%', 100, 'var(--cat-4)') + BAR('75 foyers les plus riches', '26&nbsp;%', 56.5, 'var(--gold)', 'accent')) +
+        PROSE('Un dividende versé à une personne est taxé à 31,4&nbsp;%. Versé à sa holding, il l’est à 1,25&nbsp;%. Tout en haut, une grande partie des bénéfices reste dans ces sociétés. Ce calcul porte sur des données de 2016, avant la réforme de 2018. D’autres calculs, sur le seul revenu des ménages, ne trouvent pas cet écart. La taxe Zucman vise ce décalage&nbsp;: au moins 2&nbsp;% par an sur les patrimoines de plus de 100 millions&nbsp;€, soit 1&nbsp;800 foyers.') +
+        CHUTE('Tout en haut, plus on est riche, moins on paie en proportion.'),
       phrase: ['Les riches paient déjà beaucoup d’impôts.', 'C’est vrai jusqu’aux 0,1&nbsp;% les plus riches. Tout en haut, le taux baisse.', 'Nuancée', 'Tout en haut, le taux d’imposition baisse&nbsp;: 26&nbsp;% contre 46&nbsp;%.'],
-      src: [['Taux d’imposition', 'Institut des politiques publiques, note n°&nbsp;92, juin 2023, données fiscales de 2016.'], ['Le débat', 'Sénat, rapport n°&nbsp;689, 2025 · Institut de l’entreprise, juin 2026.']],
+      src: [['Taux d’imposition', 'Institut des politiques publiques, note n°&nbsp;92, juin 2023, données fiscales de 2016. Revenu «&nbsp;économique&nbsp;», bénéfices gardés dans les holdings compris.'], ['Le débat', 'Sénat, rapport n°&nbsp;689, 2025 · Institut de l’entreprise, juin 2026 · Assemblée nationale, commission d’enquête Mattei-Courson, 2026.']],
       res: { label: 'Impôt des 75 foyers les plus riches', real: 'moins', learn: 'les 75 foyers les plus riches paient moins d’impôts, en proportion, que les 0,1&nbsp;% les plus riches.' } },
 
-    { id: '3.8', type: 'est', ch: 3,
+    { id: '3.8', type: 'est', ch: 3, or: true,
       q: 'Quelle part des Français soutient la taxe Zucman, 2&nbsp;% par an sur les patrimoines de plus de 100 millions&nbsp;€&nbsp;?',
       prompt: 'Ton estimation', min: 0, max: 100, step: 1, real: 74, fmt: pct, realTag: 'Elabe',
-      answer: '<p class="title"><span class="accent">3 Français sur 4</span>&nbsp;: 74&nbsp;% selon Elabe pour BFMTV.</p><p class="body">86&nbsp;% selon l’Ifop, dans un sondage commandé par le Parti socialiste.</p>',
-      more: '<div class="stack gap-10 pt-4"><p class="label">Qui commande un sondage choisit la question. Qui le publie en fait un sujet.</p>' +
-        '<ol class="takeaways"><li>Un propriétaire de médias possède aussi un institut de sondage.</li><li>L’institut réalise un sondage pour ses médias, sur une question choisie.</li><li>Ses médias le publient et en font un sujet.</li></ol>' +
-        '<div class="card"><span>Famille Bolloré</span><p class="body">Son institut CSA réalise des sondages «&nbsp;pour CNews, Europe 1 et le JDD&nbsp;», publiés par ses médias. Exemple de question choisie&nbsp;: «&nbsp;l’organisation d’un référendum sur l’immigration&nbsp;», février 2025.</p></div>' +
-        '<div class="card"><span>Bernard Arnault</span><p class="body">Son institut OpinionWay réalise des sondages «&nbsp;pour Les Échos et Radio Classique&nbsp;», publiés par ses médias.</p></div>' +
-        '<p class="note">La boucle vaut pour tous les commanditaires&nbsp;: le sondage à 86&nbsp;% a été commandé par un parti.</p></div>' +
-        '<div class="stack gap-10 pt-4"><p class="label">Sur la taxe Zucman, des médias ont pris parti</p>' +
-        '<p class="body">En 2022, <span class="accent">11 milliardaires</span> contrôlaient 81&nbsp;% des ventes de quotidiens nationaux.</p>' +
-        '<div class="card"><span>Le Point, famille Pinault</span><p class="body">«&nbsp;Pourquoi la haine des riches&nbsp;?&nbsp;», titre d’un dossier de 14 pages, automne 2025.</p></div>' +
-        '<div class="card"><span>Europe 1, famille Bolloré</span><p class="body">La taxe présentée comme «&nbsp;la dernière bouée disponible du Titanic&nbsp;», un dernier recours de la gauche.</p></div>' +
-        '<div class="card"><span>Bernard Arnault, propriétaire des Échos et du Parisien</span><p class="body">Il a qualifié l’auteur de la taxe de «&nbsp;militant d’extrême gauche&nbsp;» (<em>Sunday Times</em>, 2025).</p></div>' +
-        '<p class="label">Ce que pensent vraiment les Français ne fait pas toujours le débat.</p></div>',
+      answer: '<p class="title"><span class="accent">3 Français sur 4</span> soutiennent la taxe Zucman&nbsp;: 74&nbsp;% selon Elabe pour BFMTV.</p>' +
+        CHART('Favorables à la taxe Zucman, septembre 2025', BAR('Elabe pour BFMTV', '74&nbsp;%', 74, 'var(--gold)', 'accent') + BAR('Ifop pour le Parti socialiste', '86&nbsp;%', 86, 'var(--cat-4)')) +
+        PROSE('Le chiffre dépend de la question et de qui la commande. Le sondage à 86&nbsp;% a été commandé par un parti. Des propriétaires de médias possèdent aussi des instituts&nbsp;: CSA appartient à Havas, contrôlé par la famille Bolloré. OpinionWay est détenu aux trois quarts par le groupe de Bernard Arnault. En 2022, 11 milliardaires contrôlaient 81&nbsp;% des ventes de quotidiens nationaux. Plusieurs de leurs médias ont combattu la taxe. Bernard Arnault a qualifié son auteur de «&nbsp;militant d’extrême gauche&nbsp;».') +
+        CHUTE('Les plus riches ont beaucoup plus de moyens pour se faire entendre.'),
       phrase: ['Les Français sont contre la taxation des riches.', 'Les sondages disent l’inverse. En novembre 2025, 59&nbsp;% jugent que les députés ont eu tort de la rejeter (Elabe).', 'Contredite', '3 Français sur 4 soutiennent la taxe Zucman.'],
       src: [['Sondages', 'Elabe pour BFMTV, septembre et novembre 2025 · Ifop pour le Parti socialiste, septembre 2025.'], ['Instituts et commanditaires', 'Notices de la Commission des sondages, 2025-2026 · CSA, filiale de Havas&nbsp;: Assemblée nationale, 26 mars 2025 · OpinionWay, détenu à 75&nbsp;% par Les Échos-Le Parisien.'], ['Médias', 'Libération, repris par le ministère de la Culture et l’Arcom, 2026 · <em>Le Point</em> et Europe 1, automne 2025 · <em>Sunday Times</em>, 20 septembre 2025.']],
       res: { label: 'Soutien à la taxe Zucman', learn: '3 Français sur 4 soutiennent la taxe Zucman.' } },
 
-    { id: '3.9', type: 'avis', ch: 3,
-      statement: '«&nbsp;Critiquer les très grandes fortunes, c’est de la jalousie.&nbsp;»',
-      answer: '<p class="title">Deux points de vue, sans verdict.</p>' +
-        '<div class="card"><span>Pour leurs défenseurs</span><p class="body">Ces fortunes financent des entreprises qui emploient beaucoup de monde&nbsp;: 211&nbsp;000 salariés chez LVMH.</p></div>' +
-        '<div class="card"><span>Pour leurs critiques</span><p class="body">Elles posent deux questions. La justice&nbsp;: tout en haut, on paie moins d’impôt en proportion. La démocratie&nbsp;: les plus riches possèdent des médias et des instituts de sondage.</p></div>',
-      src: [['Chiffres', 'LVMH, résultats 2025 · Institut des politiques publiques, 2023.']] }
+    { id: '3.9', type: 'avis', ch: 3, or: true,
+      statement: '«&nbsp;Si l’on commence à jeter des cailloux sur les premiers de cordée, c’est toute la cordée qui dégringole.&nbsp;»',
+      who: 'Emmanuel Macron, lors de sa première interview télévisée de président, sur TF1, le 15 octobre 2017.',
+      answer: '<p class="title">Une grande fortune repose sur le travail de <span class="accent">milliers de salariés</span>.</p>' +
+        '<p class="prose">Chez LVMH, ils sont 211&nbsp;000. S’y ajoutent souvent un héritage et des aides publiques aux entreprises. Tout en haut, on paie pourtant moins d’impôt en proportion, selon l’Institut des politiques publiques&nbsp;: 26&nbsp;%, contre 46&nbsp;% pour les 0,1&nbsp;% les plus riches. Les très grandes fortunes possèdent aussi des médias et des instituts de sondage. Leur voix pèse bien plus que celle d’un électeur. Fin novembre 2026, une dizaine de millionnaires ont lancé en France les Millionnaires patriotes, pour réclamer plus d’impôts sur les plus riches.</p>' +
+        '<p class="chute">«&nbsp;Une contribution commune […] doit être également répartie entre tous les citoyens, en raison de leurs facultés.&nbsp;» Article 13 de la Déclaration des droits de l’homme et du citoyen, 1789.</p>',
+      src: [['Salariés', 'LVMH, résultats 2025.'], ['Impôts au sommet', 'Institut des politiques publiques, 2023, données fiscales de 2016.'], ['Millionnaires patriotes', 'Économie Matin, 27 novembre 2026.'], ['Contribution commune', 'Déclaration des droits de l’homme et du citoyen, 1789, article 13.']] }
   ];
 
   // --- Construction des zones -------------------------------------------
@@ -1372,8 +1469,15 @@ a.pill{color:var(--accent)}
     phoneEl.insertBefore(z, footEl);
     return z;
   }
-  function verdictHTML(p) { return '<div class="verdict"><span class="ico" id="' + p + '-ico" aria-hidden="true"></span><div class="stack gap-2"><p class="verdict-label" id="' + p + '-vlabel"></p><p class="verdict-detail" id="' + p + '-vdetail"></p></div></div>'; }
-  function phraseHTML(c) { return c.phrase ? '<div class="quote"><p class="body quote-text">«&nbsp;' + c.phrase[0].replace(/\.$/, '') + '.&nbsp;»</p><p class="body">' + c.phrase[1] + '</p></div>' : ''; }
+  function verdictHTML(p, c) { return '<div class="verdict-card">' + (c ? '<p class="q-recall">' + (c.q || c.statement) + '</p>' : '') + '<div class="verdict"><span class="ico" id="' + p + '-ico" aria-hidden="true"></span><div class="stack gap-2"><p class="verdict-label" id="' + p + '-vlabel"></p><p class="verdict-detail" id="' + p + '-vdetail"></p></div></div></div>'; }
+  function recallHTML(c) { return '<p class="q-recall">' + (c.q || c.statement) + '</p>'; }
+  // La phrase entendue se place avant la chute (règle 25)
+  function answerHTML(c) { var a = c.answer, ph = phraseHTML(c), i = a.lastIndexOf('<p class="chute">'); return i < 0 ? a + ph : a.slice(0, i) + ph + a.slice(i); }
+  // « Qui a dit ça ? » : l'auteur d'une phrase réelle, caché derrière un bouton
+  var AVATAR = '';
+  function whoHTML(who) { return who ? '<div class="said-meta"><button type="button" class="who-btn" aria-expanded="false">Qui a dit ça' + NB + '?</button><span class="who" hidden>' + who + '</span></div>' : ''; }
+  // Phrase entendue : une bulle, l'auteur discret dessous, puis la réponse
+  function phraseHTML(c) { return c.phrase ? '<div class="said"><div class="said-row">' + AVATAR + '<blockquote class="bubble">«&nbsp;' + c.phrase[0].replace(/\.$/, '') + '.&nbsp;»</blockquote></div>' + whoHTML(c.phrase[4]) + '<p class="body">' + c.phrase[1] + '</p></div>' : ''; }
   function headHTML(c) {
     return '<div class="stack gap-10">' + (c.eyebrow ? '<span class="eyebrow">' + c.eyebrow + '</span>' : '') +
       (c.pre ? '<p class="body muted">' + c.pre + '</p>' : '') +
@@ -1401,13 +1505,13 @@ a.pill{color:var(--accent)}
     var srcRow = c.src ? '<div class="src-row">' + SRCBTN_HTML + '</div>' : '';
     if (c.type === 'choice') {
       makeZone(qid, '<div class="spread">' + headHTML(c) + '<div class="stack gap-10" role="radiogroup" aria-label="Ta réponse" id="' + p + '-ch"></div></div>');
-      makeZone(aid, verdictHTML(p) + c.answer + phraseHTML(c) + srcRow);
+      makeZone(aid, verdictHTML(p, c) + answerHTML(c) + srcRow);
       var list = c.choices.map(function (x) { return { key: x[0], label: x[1] }; });
       radios($(p + '-ch'), list, function (x) { c.pick = x; setBase('Valider', false); });
       onShow[aid] = function () {
         var ok = c.pick.key === c.right, ri = 0, pi = 0;
         list.forEach(function (x, i) { if (x.key === c.right) ri = i; if (x.key === c.pick.key) pi = i; });
-        var lab = ok ? 'Bonne réponse' : c.ordinal ? 'Pas tout à fait' + NB + ': c’est ' + (pi < ri ? 'plus' : 'moins') : c.wrong;
+        var lab = ok ? 'Bonne réponse' : c.ordinal ? (Math.abs(pi - ri) > 1 ? 'Raté' + NB + ': c’est beaucoup ' : 'Presque' + NB + ': c’est un peu ') + (pi < ri ? 'plus' : 'moins') : c.wrong;
         setVerdict(p, ok, lab, 'Tu as répondu' + NB + ': ' + lc(c.pick.label) + '.');
         record(c.id, { ch: c.ch, label: c.res.label, detail: 'Toi' + NB + ': ' + lc(c.pick.label) + ' · Réalité' + NB + ': ' + c.res.real,
           tag: ok ? 'Bonne réponse' : (c.ordinal ? (pi < ri ? 'Plus que tu pensais' : 'Moins que tu pensais') : 'Autre réponse'), near: ok,
@@ -1418,7 +1522,7 @@ a.pill{color:var(--accent)}
     } else if (c.type === 'est') {
       makeZone(qid, '<div class="spread">' + headHTML(c) + '<div class="stack gap-24"><div class="est" id="' + p + '-est"></div>' +
         '<div class="stack gap-8 invisible" id="' + p + '-conf" aria-hidden="true"><p class="label">Tu es sûr de toi&nbsp;?</p><div class="conf" role="radiogroup" aria-label="Ta confiance" id="' + p + '-conf-ch"></div><p class="hint">Facultatif. Le bilan compare ta confiance et tes écarts.</p></div></div></div>');
-      makeZone(aid, verdictHTML(p) + '<div class="stack"><div class="ruler" id="' + p + '-ruler" role="img"></div><div class="ruler-ends" aria-hidden="true"><span id="' + p + '-rmin"></span><span id="' + p + '-rmax"></span></div></div>' + c.answer + phraseHTML(c) + (c.more || '') + srcRow);
+      makeZone(aid, verdictHTML(p, c) + '<div class="stack"><div class="ruler" id="' + p + '-ruler" role="img"></div><div class="ruler-ends" aria-hidden="true"><span id="' + p + '-rmin"></span><span id="' + p + '-rmax"></span></div></div>' + answerHTML(c) + (c.more || '') + srcRow);
       var render = makeEstimate(p, { key: c.id, prompt: c.prompt, min: c.min, max: c.max, step: c.step, real: c.real, tol: 0.08, fmt: c.fmt, realTag: c.realTag });
       onShow[aid] = function () {
         render();
@@ -1430,7 +1534,7 @@ a.pill{color:var(--accent)}
       gen[c.id] = [[qid, 'Place ton estimation', true], [aid, 'Continuer', false]];
     } else if (c.type === 'avis') {
       makeZone(qid, '<div class="top">' + headHTML(c) + '<div class="stack gap-10"><p class="label">Et toi, qu’en penses-tu&nbsp;?</p><div class="scale" role="radiogroup" aria-label="Ton avis" id="' + p + '-scale"></div></div></div>');
-      makeZone(aid, '<div class="stack gap-8"><p class="label">' + c.statement + '</p><div class="scale" role="img" id="' + p + '-marks"></div></div>' + c.answer + srcRow);
+      makeZone(aid, '<div class="stack gap-8"><div class="said"><div class="said-row">' + AVATAR + '<blockquote class="bubble">' + c.statement + '</blockquote></div>' + whoHTML(c.who) + '</div><div class="scale" role="img" id="' + p + '-marks"></div></div>' + c.answer + srcRow);
       makeScale($(p + '-scale'), function (i) { c.pick = i; setBase('Voir la réponse', false); });
       onShow[aid] = function () {
         $(p + '-marks').innerHTML = scaleLabels.map(function (l, i) {
@@ -1453,6 +1557,7 @@ a.pill{color:var(--accent)}
           if (on) box.querySelectorAll('.choice').forEach(function (o) { if (o !== b && (b.dataset.alone || o.dataset.alone)) o.setAttribute('aria-checked', 'false'); });
           b.setAttribute('aria-checked', on ? 'true' : 'false');
           var n = box.querySelectorAll('[aria-checked=true]').length;
+          st.multi = st.multi || {}; st.multi[c.id] = [].map.call(box.querySelectorAll('[aria-checked=true]'), function (x) { return x.dataset.key; });
           $(p + '-after').hidden = !n;
           setBase(n ? 'Continuer' : 'Choisis au moins une réponse', !n);
           requestAnimationFrame(function () { updateMore(curZone()); });
@@ -1465,7 +1570,7 @@ a.pill{color:var(--accent)}
         return '<div class="stack gap-8"><p class="label">' + g[1] + '</p><div class="duo" role="radiogroup" aria-label="' + g[1] + '" id="' + p + '-' + g[0] + '"></div></div>';
       }).join('');
       makeZone(qid, '<div class="spread">' + headHTML(c) + '<div class="stack gap-14">' + groupsHTML + '</div></div>');
-      makeZone(aid, verdictHTML(p) + c.answer + phraseHTML(c) + srcRow);
+      makeZone(aid, verdictHTML(p, c) + answerHTML(c) + srcRow);
       c.pick = {};
       c.groups.forEach(function (g) {
         var gb = $(p + '-' + g[0]);
@@ -1496,6 +1601,8 @@ a.pill{color:var(--accent)}
       makeZone(qid, c.html + srcRow);
       gen[c.id] = [[qid, c.btn || 'Continuer', false]];
     }
+    // Écrans sur les plus riches : le code couleur or du carrousel
+    if (c.or) gen[c.id].forEach(function (g) { $(g[0]).classList.add('or'); });
     var last = gen[c.id][gen[c.id].length - 1][0];
     addSources(c, last);
   });
@@ -1518,7 +1625,7 @@ a.pill{color:var(--accent)}
     var ok = st.c.key === 'high';
     record('1.2', { ch: 1, label: 'Chômeurs pour un emploi vacant', detail: 'Toi' + NB + ': ' + st.c.label.toLowerCase() + ' · Réalité' + NB + ': 5,4',
       tag: ok ? 'Bonne réponse' : 'Plus que tu pensais', near: ok, score: ok ? 0 : 0.3, learn: 'il y a plus de 5 chômeurs pour un emploi vacant.' });
-    st.wall['1.2'] = ['Du travail, il y en a.', '', 'Nuancée', 'Des postes cherchent preneur, mais pas assez pour tout le monde.'];
+    st.wall['1.2'] = ['Hôtels, cafés, restaurants, je traverse la rue, je vous en trouve !', '', 'Nuancée', 'Des postes cherchent preneur, mais pas assez pour tout le monde.'];
   };
   var showVA = onShow['s-va'];
   onShow['s-va'] = function () { showVA(); st.wall['2.4'] = ['Trop redistribuer freine la croissance.', '', 'Nuancée', 'Le FMI et l’OCDE ne la confirment pas.']; };
@@ -1526,12 +1633,12 @@ a.pill{color:var(--accent)}
   // --- Déroulé complet ----------------------------------------------------
   var ORDER = [['s-home'], ['s-entree'], ['s-dep'], ['s-q'], ['s-a'], ['s-c'], ['s-ca'],
     ['1.3'], ['1.4'], ['1.5'], ['1.6'], ['1.7'], ['1.8'], ['1.9'], ['s-open'], ['s-t'], ['1.11'],
-    ['2.0'], ['2.1'], ['2.2'], ['2.3'], ['s-v'], ['s-va'], ['2.5'], ['2.6'], ['2.7'],
+    ['2.0'], ['2.1'], ['2.2'], ['2.3'], ['s-v'], ['s-va'], ['2.5'], ['2.6'], ['2.7'], ['2.8'],
     ['3.0'], ['3.1'], ['3.2'], ['3.3'], ['3.4'], ['3.5'], ['3.6'], ['3.7'], ['3.8'], ['3.9'],
     ['s-fq'], ['s-concl'], ['s-prio'], ['s-bilan']];
   var old = {}; flow.forEach(function (f) { old[f.id] = f; });
   var numbering = { 's-q': [1, 1], 's-a': [1, 1], 's-c': [1, 2], 's-ca': [1, 2], 's-open': [1, 10], 's-t': [1, 11], 's-v': [2, 5], 's-va': [2, 5] };
-  var chTotal = { 1: 12, 2: 8, 3: 10 };
+  var chTotal = { 1: 12, 2: 9, 3: 10 };
   var newFlow = [];
   ORDER.forEach(function (o) {
     var k = o[0];
@@ -1549,13 +1656,47 @@ a.pill{color:var(--accent)}
   newFlow.forEach(function (f, i) { f.p = Math.round(i / (newFlow.length - 1) * 100); });
   flow.length = 0; newFlow.forEach(function (f) { flow.push(f); });
 
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.who-btn'); if (!b) return;
+    var w = b.nextElementSibling;
+    w.hidden = false; b.hidden = true; b.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(function () { updateMore(curZone()); });
+  });
+
+  // --- Rappels des réponses personnelles --------------------------------
+  function callback(zid, after, html) {
+    var z = $(zid), el = z.querySelector('.callback');
+    if (!el) { el = document.createElement('p'); el.className = 'body callback'; var a = z.querySelector(after); a.parentNode.insertBefore(el, a.nextSibling); }
+    el.innerHTML = html; el.hidden = !html;
+  }
+  var show31 = onShow['s-g3-1a'];
+  onShow['s-g3-1a'] = function () {
+    if (show31) show31();
+    var k = st.dep && st.dep.key;
+    callback('s-g3-1a', '.title', k === 'efforts' ? 'Au début, tu as dit devoir ta place surtout à tes efforts. Pour 6 des 10 plus grandes fortunes, le point de départ est un héritage.'
+      : k === 'milieu' ? 'Au début, tu as dit devoir ta place surtout à ton milieu d’origine. C’est aussi vrai tout en haut&nbsp;: 6 des 10 plus grandes fortunes sont des héritages.' : '');
+  };
+  var show28 = onShow['s-g2-8'];
+  onShow['s-g2-8'] = function () {
+    if (show28) show28();
+    var got = ((st.multi || {})['2.0'] || []).filter(function (k) { return k !== 'aucune' && k !== 'nsp'; }).length;
+    callback('s-g2-8', 'h1', got ? 'Au début du chapitre, tu as coché ' + (got === 1 ? 'une protection' : got + ' protections') + '&nbsp;: tu as déjà bénéficié de la solidarité.' : '');
+  };
+
   // --- Bilan générique ------------------------------------------------------
-  var chNames = { 1: 'Chapitre 1 · Le travail', 2: 'Chapitre 2 · Les aides', 3: 'Chapitre 3 · Les plus riches et l’argent public' };
+  var chNames = { 1: 'Chapitre 1 · Le travail suffit-il&nbsp;?', 2: 'Chapitre 2 · À quoi servent les aides&nbsp;?', 3: 'Chapitre 3 · Tout en haut, le mérite&nbsp;?' };
   onShow['s-bilan'] = function () {
     $('b-start').textContent = scaleLabels[st.entree];
     $('b-end').textContent = scaleLabels[st.fin];
     $('b-move').textContent = moveText(st.entree, st.fin) + ' Le jeu ne mesure pas un changement d’avis' + NB + ': il te montre le tien.';
     if (st.dep && st.dep.ack) { $('b-dep').hidden = false; $('b-dep').textContent = 'Ton point de départ' + NB + ': «' + NB + st.dep.ack + NB + '»'; }
+    var aides = ((st.multi || {})['3.0'] || []).filter(function (k) { return k !== 'nsp'; });
+    if (aides.length) {
+      var noms = { famille: 'ta famille', aide: 'une bourse ou une aide publique', moi: 'toi-même', personne: 'personne' };
+      var liste = aides.map(function (k) { return noms[k]; });
+      $('b-help').hidden = false;
+      $('b-help').textContent = 'Pour tes études, ton logement ou ton permis, tu as pu compter sur' + NB + ': ' + (liste.length > 1 ? liste.slice(0, -1).join(', ') + ' et ' + liste[liste.length - 1] : liste[0]) + '.';
+    }
     var html = '';
     [1, 2, 3].forEach(function (ch) {
       var ids = st.order.filter(function (id) { return st.res[id].ch === ch; });
@@ -1664,7 +1805,15 @@ a.pill{color:var(--accent)}
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheets(); });
 
-  show(0);
+  // Lien direct vers un écran : ?ecran=2.6 ou #2.6 (ouvre la question de cet écran)
+  var faits = { '1.0': 's-open', '1.1': 's-q', '1.2': 's-c', '1.10': 's-t', '2.4': 's-v' };
+  var cible = (location.search.match(/[?&]ecran=(\d+\.\d+)/) || location.hash.match(/^#(\d+\.\d+)$/) || [])[1];
+  var depart = 0;
+  if (cible) {
+    var zid = faits[cible] || 's-g' + cible.replace('.', '-');
+    flow.forEach(function (f, i) { if (f.id === zid) depart = i; });
+  }
+  show(depart);
 })();
 </script>
 </body>
