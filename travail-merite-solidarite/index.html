@@ -91,7 +91,10 @@ p,h1,h2{margin:0}
 .foot{padding:8px 20px 16px;border-top:1px solid var(--mist);background:var(--bg)}
 @media (max-width:440px){.foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}}
 /* Fondu qui signale du contenu plus bas */
-.more{position:absolute;left:0;right:0;bottom:0;height:40px;pointer-events:none;background:linear-gradient(to bottom,rgba(253,251,252,0),var(--bg))}
+.more{position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:linear-gradient(to bottom,rgba(253,251,252,0),var(--bg) 70%);display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+.more-lab{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);font-size:var(--fs-s);font-weight:600;color:var(--accent)}
+/* Écran 1.1 sur un petit téléphone : les quatre curseurs et la définition tiennent sans défiler */
+@media (max-width:440px) and (max-height:700px){#s-q .eyebrow{display:none}#s-q .bar.lg{height:24px}#s-q .spread.tight{gap:8px}#s-q .stack.gap-10{gap:6px}#s-q .scroll{padding-bottom:10px}}
 /* Dispositions de l'écran */
 .spread{flex-grow:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px}  /* commandes poussées en bas */
 .spread.tight{gap:12px;padding-bottom:4px}
@@ -336,7 +339,7 @@ a.pill{color:var(--accent)}
 <a class="pill retour-appli" href="https://feedlibre.github.io/on-s-y-met/#Jeux" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>Retour à l’appli On s’y met</a>
 </div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- Question d'entrée -->
@@ -354,7 +357,7 @@ a.pill{color:var(--accent)}
 </div>
 </div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- Point de départ -->
@@ -372,7 +375,7 @@ a.pill{color:var(--accent)}
 </div>
 </div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- 1.1 · Question -->
@@ -387,14 +390,14 @@ a.pill{color:var(--accent)}
 <div class="bar lg" id="bar-q" role="img"></div>
 <div class="stack gap-10">
 <div class="row-between mb-n4">
-<p class="body muted">Répartis les 100 adultes.</p>
+<p class="body muted">Répartis les 100 adultes en quatre groupes.</p>
 <p class="status" role="status" id="left">Reste 100</p>
 </div>
 <div class="stack gap-2" id="sliders"></div>
 </div>
 </div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- 1.1 · Réponse -->
@@ -426,7 +429,7 @@ a.pill{color:var(--accent)}
 </div>
 <div class="src-row"><button class="pill" data-open="src"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>Sources</button></div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- 1.2 · Question -->
@@ -445,7 +448,7 @@ a.pill{color:var(--accent)}
 <div class="stack gap-10" role="radiogroup" aria-label="Ta réponse" id="ch-c"></div>
 </div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- 1.2 · Réponse -->
@@ -472,7 +475,7 @@ a.pill{color:var(--accent)}
 </div>
 <div class="src-row"><button class="pill" data-open="src"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>Sources</button></div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- 1.0 · Ouverture -->
@@ -486,7 +489,7 @@ a.pill{color:var(--accent)}
 <div class="stack gap-10" role="radiogroup" aria-label="Ta réponse" id="ch-open"></div>
 </div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- 1.10 · Témoignages -->
@@ -500,7 +503,7 @@ a.pill{color:var(--accent)}
 <p class="title pt-4">Travailler, même beaucoup ou toute sa vie, ne protège pas toujours de la pauvreté.</p>
 <div class="src-row"><button class="pill" data-open="src"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>Sources</button></div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- 2.4 · Avis -->
@@ -520,7 +523,7 @@ a.pill{color:var(--accent)}
 </div>
 </div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- 2.4 · Réponse -->
@@ -542,7 +545,7 @@ a.pill{color:var(--accent)}
 <p class="note">Leurs travaux comparent des dizaines de pays. Ils montrent des liens, et le sens de cause à effet reste discuté entre économistes.</p>
 <div class="src-row"><button class="pill" data-open="src"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#84305F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>Sources</button></div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- Question finale -->
@@ -561,7 +564,7 @@ a.pill{color:var(--accent)}
 </div>
 </div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- Conclusion (gabarit) -->
@@ -580,7 +583,7 @@ a.pill{color:var(--accent)}
 </div>
 <p class="note">[Mot de la fin à retravailler.]</p>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- Priorités -->
@@ -594,7 +597,7 @@ a.pill{color:var(--accent)}
 <div class="stack gap-10" role="radiogroup" aria-label="Ta priorité" id="ch-prio"></div>
 </div>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <!-- Bilan (gabarit) -->
@@ -629,7 +632,7 @@ a.pill{color:var(--accent)}
 </div>
 <p class="hint">[À confirmer avec le développement&nbsp;: tes réponses restent sur ton téléphone, rien n'est envoyé.]</p>
 </div>
-<div class="more" aria-hidden="true" hidden></div>
+<div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>
 </div>
 
 <div class="foot">
@@ -1365,7 +1368,7 @@ a.pill{color:var(--accent)}
   function makeZone(id, inner) {
     var z = document.createElement('div');
     z.className = 'zone'; z.id = id; z.hidden = true;
-    z.innerHTML = '<div class="scroll">' + inner + '</div><div class="more" aria-hidden="true" hidden></div>';
+    z.innerHTML = '<div class="scroll">' + inner + '</div><div class="more" aria-hidden="true" hidden><span class="more-lab">Faire défiler<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div>';
     phoneEl.insertBefore(z, footEl);
     return z;
   }
